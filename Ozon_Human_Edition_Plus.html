@@ -1,0 +1,800 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f7ff"><title>OZON: HUMAN EDITION — игровой HR-симулятор</title><style>.ch {pointer-events:visiblePainted}
+.ch [data-topic]{cursor:pointer;transition:filter .17s ease}
+.ch [data-topic]:hover {filter:brightness(1.075)}
+.ch .ch-breath,.ch .ch-face-layer,.ch .ch-hair,.ch .ch-arm-r,.ch .ch-arm-l,.ch .ch-fore-r,.ch .ch-hand-r,.ch .ch-fore-office,.ch .ch-leg,.ch .ch-purse,.ch .ch-pose,.ch .ch-mouth,.ch .ch-brows{transform-box:view-box}
+.ch .ch-breath{transform-origin:98px 202px;animation:ch-breathe 3.8s ease-in-out infinite}
+.ch .ch-face-layer{transform-origin:98px 89px;animation:ch-listen 6.8s ease-in-out infinite}
+.ch-internal .ch-face-layer{animation-delay:-2.3s}
+.ch .ch-hair{transform-origin:90px 30px;animation:ch-hair 4.2s ease-in-out infinite}
+.ch .ch-brows{transform-origin:96px 46px;animation:ch-curious 7.5s ease-in-out infinite}
+.ch .ch-lids{transform-box:fill-box;transform-origin:center;animation:ch-blink 4.8s ease-in-out infinite}
+.ch-internal .ch-lids{animation-delay:-1.6s}
+.ch .ch-mouth{transform-origin:102px 75px;animation:ch-smile 5.3s ease-in-out infinite}
+.ch .ch-arm-r,.ch .ch-arm-r-office{transform-origin:136px 116px}
+.ch .ch-arm-l{transform-origin:60px 115px}
+.ch .ch-fore-r{transform-origin:157px 163px}
+.ch .ch-hand-r{transform-origin:182px 125px}
+.ch .ch-fore-office{transform-origin:151px 156px}
+.ch .ch-leg-a{transform-origin:85px 208px}
+.ch .ch-leg-b{transform-origin:115px 209px}
+.ch .ch-purse{transform-origin:47px 221px;animation:ch-swingbag 3.8s ease-in-out infinite}
+.ch .ch-prop{opacity:0;pointer-events:none}
+.ch .ch-fore-r{animation:ch-rest-palm 4s ease-in-out infinite}
+:is([data-act="wave"],[data-act="team"],[data-act="celebrating"]) .ch-hand-r {animation:ch-wave .72s ease-in-out infinite alternate}
+:is([data-act="wave"],[data-act="team"],[data-act="celebrating"]) .ch-fore-r {animation:ch-wave-fore 1s ease-in-out infinite alternate}
+:is([data-act="talking"],[data-act="team"]) .ch-mouth{animation:ch-speak .46s ease-in-out infinite alternate}
+:is([data-act="talking"],[data-act="team"],[data-act="happy"]) .ch-brows{animation:ch-story-brow 1.8s ease-in-out infinite}
+:is([data-act="talking"],[data-act="team"]) .ch-face-layer{animation:ch-nod 1.6s ease-in-out infinite}
+:is([data-act="talking"],[data-act="team"],[data-act="celebrating"]) .ch-fore-office {animation:ch-discuss 1.3s ease-in-out infinite}
+:is([data-act="working"],[data-act="busy"],[data-act="process"]) .ch-fore-r{animation:ch-type .9s ease-in-out infinite}
+:is([data-act="working"],[data-act="busy"],[data-act="process"]) .ch-fore-office{animation:ch-file 1.05s ease-in-out infinite}
+:is([data-act="working"],[data-act="busy"],[data-act="process"],[data-act="learn"],[data-act="pay"]) .ch-face-layer{animation:ch-read 2.4s ease-in-out infinite}
+:is([data-act="thinking"],[data-act="time"]) .ch-arm-l {animation:ch-check 2.5s ease-in-out infinite}
+:is([data-act="thinking"],[data-act="time"]) .ch-face-layer {animation:ch-watch 2.5s ease-in-out infinite}
+:is([data-act="pay"],[data-act="learn"]) .ch-fore-r{animation:ch-hold .8s cubic-bezier(.2,.8,.2,1) both}
+:is([data-act="pay"],[data-act="learn"]) .ch-fore-office{animation:ch-lift 1.9s ease-in-out infinite}
+:is([data-act="pay"],[data-act="learn"]) .ch-folder{opacity:.15}
+[data-act="learn"] .ch-book,[data-act="pay"] .ch-wallet{animation:ch-show .45s .14s ease both;pointer-events:visiblePainted}
+:is([data-act="walking"],[data-act="career"]) .ch-leg-a{animation:ch-stride .48s ease-in-out 4 alternate}
+:is([data-act="walking"],[data-act="career"]) .ch-leg-b{animation:ch-stride .48s ease-in-out 4 alternate-reverse}
+:is([data-act="walking"],[data-act="career"]) .ch-pose{animation:ch-step .48s ease-in-out 4}
+:is([data-act="walking"],[data-act="career"]) .ch-arm-l{animation:ch-stride .48s ease-in-out 4 alternate-reverse}
+:is([data-act="celebrating"],[data-act="happy"]) .ch-pose{transform-origin:98px 389px;animation:ch-cheer 1.5s ease-in-out 2}
+:is([data-act="happy"],[data-act="celebrating"]) .ch-mouth{transform:scale(1.15,1.08);animation:none}
+@keyframes ch-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.005,1.011) translateY(-.6px)}}
+@keyframes ch-blink{0%,40%,45%,96%,100%{transform:scaleY(1)}42%,98%{transform:scaleY(.08)}}
+@keyframes ch-listen{0%,100%{transform:rotate(-1.3deg)}40%{transform:rotate(.7deg) translate(.4px,-.2px)}70%{transform:rotate(-.5deg)}}
+@keyframes ch-hair{0%,100%{transform:rotate(-.45deg)}50%{transform:rotate(.55deg)}}
+@keyframes ch-curious{0%,30%,55%,100%{transform:translateY(0)}38%{transform:translateY(-1.2px) rotate(-.6deg)}}
+@keyframes ch-smile{0%,100%{transform:scale(1,1)}50%{transform:scale(1.05,1.045)}}
+@keyframes ch-swingbag{0%,100%{transform:rotate(-2deg)}55%{transform:rotate(2.4deg)}}
+@keyframes ch-rest-palm{0%,100%{transform:rotate(2deg)}55%{transform:rotate(-4deg)}}
+@keyframes ch-wave{from{transform:rotate(-12deg)}to{transform:rotate(13deg)}}
+@keyframes ch-wave-fore{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
+@keyframes ch-speak{from{transform:scale(.94,.72)}to{transform:scale(1.01,1.27)}}
+@keyframes ch-story-brow{0%,100%{transform:translateY(0)}40%{transform:translateY(-2px) rotate(-.6deg)}}
+@keyframes ch-nod{0%,100%{transform:rotate(-2deg)}50%{transform:translateY(1.2px) rotate(2deg)}}
+@keyframes ch-discuss{0%,100%{transform:rotate(-3deg)}45%{transform:rotate(9deg) translateY(-1px)}}
+@keyframes ch-type{0%,100%{transform:rotate(-56deg)}50%{transform:rotate(-64deg)}}
+@keyframes ch-file{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg) translate(-1px,-1px)}}
+@keyframes ch-read{0%,100%{transform:rotate(3deg) translateY(1px)}55%{transform:rotate(5deg) translate(1px,2px)}}
+@keyframes ch-check{0%,100%{transform:rotate(0)}30%,75%{transform:rotate(-32deg)}}
+@keyframes ch-watch{0%,100%{transform:rotate(-1deg)}30%,75%{transform:translateY(2.5px) rotate(7deg)}}
+@keyframes ch-hold{from{transform:rotate(-3deg)}to{transform:rotate(-88deg)}}
+@keyframes ch-lift{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@keyframes ch-show{from{opacity:0}to{opacity:1}}
+@keyframes ch-stride{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes ch-step{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+@keyframes ch-cheer{0%,100%{transform:translateY(0) scale(1,1)}25%{transform:translateY(.6px) scale(1.012,.98)}48%{transform:translateY(-5px) scale(.99,1.015)}68%{transform:translateY(0) scale(1,1)}}
+@media(prefers-reduced-motion:reduce){.ch *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+.rm-scene { isolation:isolate; }
+.rm-scene text { user-select:none; }
+.rm-prop { cursor:pointer; }
+.rm-hover,.rm-cash,.rm-wallet,.rm-books,.rm-person,.rm-doc,.rm-hand,.rm-hi,.rm-cue,.rm-notice {
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.rm-hover { transition:scale .18s ease,filter .18s ease; }
+.rm-prop:hover .rm-hover,.rm-prop:focus-visible .rm-hover {
+  scale:1.04;
+  filter:drop-shadow(0 1px 2px rgb(52 89 161 / .35));
+}
+.rm-person { transform-origin:50% 95%; animation:rm-colleague 7s ease-in-out infinite; }
+.rm-hand { transform-origin:50% 100%; }
+.rm-cue,.rm-hi { opacity:0; pointer-events:none; }
+[data-act="time"] .rm-internal .rm-time-cue,[data-act="career"] .rm-career-cue,[data-act="learn"] .rm-learn-cue,[data-act="team"] .rm-hi {
+  animation:rm-bubble 2.7s ease-in-out infinite both;
+}
+[data-act="pay"] .rm-cash { animation:rm-coin 1.45s ease-in-out infinite; }
+[data-act="pay"] .rm-wallet { animation:rm-tilt 1.55s ease-in-out infinite; }
+[data-act="career"] .rm-career .rm-hover { animation:rm-step 1.95s ease-in-out infinite; }
+[data-act="time"] .rm-hand { animation:rm-clock 4s linear infinite; }
+[data-act="time"] .rm-notice,[data-act="learn"] .rm-books { animation:rm-tilt 1.35s ease-in-out infinite; }
+[data-act="team"] .rm-person { animation:rm-nod 1.3s ease-in-out infinite; }
+[data-act="process"] .rm-doc { animation:rm-paper 1.8s ease-in-out infinite; }
+@keyframes rm-colleague{0%,55%,100%{rotate:0deg}65%,72%{rotate:2deg}85%{rotate:-1deg}}
+@keyframes rm-nod{0%,100%{rotate:-1deg}45%{rotate:5deg;translate:-1px 2px}}
+@keyframes rm-bubble{0%,100%{opacity:0;scale:.85;translate:0 3px}15%,84%{opacity:1;scale:1;translate:0 0}}
+@keyframes rm-coin{0%,100%{translate:0 0}50%{translate:0 -9px;rotate:-7deg}}
+@keyframes rm-tilt{0%,100%{rotate:0deg}50%{rotate:-6deg;translate:0 -2px}}
+@keyframes rm-step{0%,100%{filter:none}50%{filter:drop-shadow(0 0 3px rgb(80 101 189 / .45))}}
+@keyframes rm-clock{to{rotate:360deg}}
+@keyframes rm-paper{0%,100%{translate:0 0;rotate:0deg}52%{translate:15px -7px;rotate:4deg}}
+@media(prefers-reduced-motion:reduce){
+  .rm-scene *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+  [data-act="time"] .rm-internal .rm-time-cue,[data-act="career"] .rm-career-cue,[data-act="learn"] .rm-learn-cue,[data-act="team"] .rm-hi{opacity:1}
+}
+
+:root{color-scheme:light;--ink:#131936;--muted:#495673;--blue:#005bff;--pink:#f91182;--line:#cbd6eb;--bg:#f4f7ff;--deep:#120b80;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 9% 40%,#fff 0%,transparent 55%),var(--bg)}button,summary{font:inherit}button{border:0;cursor:pointer;color:inherit}button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #f91182;outline-offset:4px}button:hover{filter:brightness(.968)}button:active{translate:0 1px}button:disabled{opacity:.42;cursor:default}button svg{flex-shrink:0}h1,h2,h3,p{margin:0}.wrap{max-width:1480px;padding:0 clamp(20px,4.7vw,80px);margin:auto}.mast{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);gap:10px}.brand{display:flex;gap:12px;align-items:center;background:none;padding:0}.logotype{font-family:Arial,sans-serif;font-style:italic;font-weight:1000;font-size:34px;color:#005bff;letter-spacing:-3px;line-height:1}.edition{border-left:1px solid #b5c3da;padding-left:13px;font:800 12px/1.02 ui-monospace,monospace;text-align:left;letter-spacing:1.6px}.utilities,.row,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ghost,.outline,.solid,.chip,.square,.demoNext,.round{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;min-height:45px;padding:9px 16px;font-weight:680;line-height:1.15}.ghost{background:transparent}.outline,.square,.round{background:#fff;border:1px solid #bdcbe1}.square,.round{width:44px;min-height:44px;padding:0}.solid,.demoNext{background:var(--blue);color:white}.solid{box-shadow:0 3px 0 #043eae}.solid:hover{background:#074fe0}.primary{padding:16px 21px;min-height:54px}.home{padding:clamp(22px,3.8vh,46px) 0 0}.home-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:clamp(20px,4vw,82px);align-items:center}.cover-copy{padding:16px 0}.eyebrow,.minor,.tag,.meter,.kind{font:700 .77rem/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}.eyebrow{display:flex;align-items:center;gap:8px;color:#234fb2}.game-mark{display:inline-block;width:28px;height:20px;vertical-align:middle}.home h1{font-size:clamp(56px,6.1vw,96px);line-height:.96;letter-spacing:-.071em;margin:19px 0 24px;font-weight:790}.oz{color:var(--blue)}.lead{font-size:clamp(18px,1.55vw,26px);color:var(--muted);max-width:31ch;line-height:1.35;letter-spacing:-.025em}.actions{margin-top:30px;gap:12px}.studio{background:#dfebff;border:1px solid #aebfe2;border-radius:28px;position:relative;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 5px #fff5}.studio .booth-art{width:100%;height:auto;max-height:min(63vh,590px);display:block}.studio .sticker{position:absolute;top:17px;left:18px;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #a7bcdf;color:#244886;padding:7px 10px;border-radius:9px;font:750 11px/1.1 ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase;pointer-events:none}.sticker svg{width:15px;height:15px}.switcher{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#f9fbffed;border:1px solid #b6c8e4;display:flex;padding:4px;border-radius:30px;white-space:nowrap;box-shadow:0 4px 12px #334c8310}.switcher button{font-size:13px;padding:7px 13px;background:transparent;border-radius:20px;color:#405372;font-weight:680}.switcher [aria-pressed=true]{background:#15234d;color:white}.route{display:grid;grid-template-columns:repeat(3,1fr);margin:clamp(20px,3.5vh,40px) 0 18px;border:1px solid #c7d4e9;border-radius:18px;overflow:hidden;background:#fff}.route-item{display:flex;align-items:center;gap:14px;padding:17px 22px;position:relative}.route-item+.route-item{border-left:1px solid #d5deed}.route-item b{display:block;font-size:16px;letter-spacing:-.025em}.route-item small{display:block;color:#546380;margin-top:3px;font-size:13px}.route-pic{display:grid;place-items:center;flex:none;width:45px;height:45px;border-radius:13px;background:#e8efff}.route-item:nth-child(2) .route-pic{background:#ffe5ef}.route-item:nth-child(3) .route-pic{background:#e8e4ff}.foot{display:flex;justify-content:space-between;align-items:center;color:#5f6a82;font-size:.81rem;padding:10px 0 20px;gap:12px}.page{padding:22px 0 12px;animation:open .3s ease}.topline{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}.page h1{font-size:clamp(32px,3.65vw,60px);letter-spacing:-.058em;line-height:1.04;margin:8px 0 4px}.hint{color:var(--muted);line-height:1.4;font-size:1rem}.page .minor,.minor{color:#496080}.rooms{display:grid;grid-template-columns:1fr 1fr;gap:14px}.room{position:relative;border-radius:20px;border:1px solid #aebfdf;overflow:hidden;background:#e3edff;isolation:isolate}.room-h{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;background:#eff5ff;color:#183870;border-bottom:1px solid #bed0ec;font-weight:750}.room.internal .room-h{background:#eeeafa;color:#493b7c}.room-h span{font-size:12px;font-family:ui-monospace,monospace;letter-spacing:.06em}.room svg.scene{display:block;width:100%;height:clamp(260px,43vh,480px)}.room.external{background:#e7f0ff}.room.internal{background:#e9e7f6}.scene [data-topic]{cursor:pointer}.scene [data-topic]:hover{filter:brightness(1.09)}.compare-dock{display:flex;align-items:center;gap:9px;justify-content:center;padding:13px 0 7px;flex-wrap:wrap}.chip{padding:8px 13px;border:1px solid var(--line);background:#fff;min-height:42px;font-size:.94rem}.chip.active{background:#e1ebff;border-color:#487aff;color:#1247b6}.finding{background:white;border:1px solid var(--line);border-radius:16px;margin-top:9px;padding:16px 19px;animation:open .28s ease}.finding h2,.panel h2,.modal h2{font-size:clamp(23px,2.1vw,33px);letter-spacing:-.045em;line-height:1.1}.find-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.status{background:#f0eafa;color:#5d3987;padding:5px 10px;border-radius:6px;font-size:.83rem;font-weight:700}.status.good{background:#dff3ea;color:#215b44}.status.partial{background:#fff0d6;color:#74501e}.evidence{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:12px 0}.evidence strong,.panel dt{display:block;color:#345384;font-size:.82rem;margin-bottom:4px}.evidence p,.panel p,.modal p{line-height:1.46}.take{font-weight:640;line-height:1.4}.theory{border-top:1px solid var(--line);margin-top:12px;padding-top:9px;color:#52617d;font-size:.91rem}summary{cursor:pointer;font-weight:650}details p{margin:7px 0}.mini-src{font-size:.83rem}.utility-row{margin-top:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.talkpick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.talkpick button{text-align:left;display:flex;align-items:center;gap:10px;padding:13px;background:#eff4ff;border:1px solid #c9d8ef;border-radius:10px;font-weight:640;line-height:1.3}.bubble{position:absolute;left:5%;right:5%;top:48px;z-index:3;max-width:370px;background:white;border:1.5px solid #7187b4;border-radius:15px 15px 15px 2px;padding:11px 15px;font-size:clamp(14px,1.08vw,17px);box-shadow:0 5px 0 #899fc238;animation:speak .35s ease;line-height:1.35}.bubble:after{content:'';position:absolute;bottom:-8px;left:23px;background:white;width:13px;height:13px;border-bottom:1.5px solid #7187b4;border-right:1.5px solid #7187b4;transform:rotate(45deg)}.lab{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:start}.lab .scene{height:clamp(350px,53vh,560px)!important}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px}.upgrade-list{display:grid;gap:6px;margin:12px 0}.upgrade{display:flex;align-items:center;text-align:left;gap:12px;width:100%;border:1px solid var(--line);background:#f5f8ff;border-radius:10px;padding:8px 12px;min-height:43px;font-weight:650}.upgrade .apply-sign{margin-left:auto;color:var(--blue);font-size:20px}.upgrade.applied{background:#e3f2eb;border-color:#b9daca}.upgrade.current{outline:1.5px solid #3c72f0}.measure{background:#edf3ff;padding:11px 14px;border-radius:9px;line-height:1.45;font-size:.94rem;margin-top:10px}.measure b{display:block;margin-bottom:3px;color:#2054ae}.meter{color:#375998}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.version{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}.version svg.booth-art{width:100%;height:clamp(200px,38vh,400px);display:block;background:#dfebff}.version h3{padding:12px 14px;font-size:1.04rem}.version.target{border:2px solid #005bff}.version.target h3{color:#0051d7}.concept{font-size:.83rem;color:#455779;margin:0 0 12px 14px}.final-summary{max-width:850px;line-height:1.5}.credits{border-top:1px solid var(--line);padding-top:12px;margin-top:18px;color:#4e5e79;font-size:.88rem;line-height:1.5}.demo-bar{display:flex;align-items:center;gap:10px;background:#152548;color:white;border-radius:12px;margin-top:13px;padding:8px 12px}.demo-bar .demoNext{margin-left:auto;min-height:39px}.demo-bar .ghost{min-height:36px;color:white}.demo-bar span{font-size:.92rem}.modal{width:min(590px,calc(100vw - 28px));border:1px solid #b7c7e1;border-radius:22px;color:var(--ink);padding:24px;box-shadow:0 24px 90px #1c315e3d;max-height:88dvh}.modal::backdrop{background:#13264866;backdrop-filter:blur(4px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:10px}.method{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.method div{background:#eef4ff;border-radius:12px;padding:10px 14px}.method b{display:block;font-size:24px;color:var(--blue)}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.mob-only{display:none}.scene .actorTravel{transition:transform .65s ease-in-out}.scene[data-act="career"] .actorTravel{transform:translate(78px,-21px)}.scene[data-act="pay"] .actorTravel{transform:translate(-23px,1px)}.scene[data-act="working"] .actorTravel,.scene[data-act="process"] .actorTravel{transform:translate(-33px,0)}.scene[data-act="learn"] .actorTravel{transform:translate(-15px,0)}.scene[data-act="team"] .actorTravel{transform:translate(15px,0)}.transforming{animation:morph .85s ease}.entering .booth-pose{animation:hop .32s ease}.demo-mode .page{padding-top:12px}.demo-mode .scene{height:clamp(230px,35vh,380px)!important}.demo-mode .finding{margin:6px 0;padding:12px 16px}.demo-mode .evidence{margin:8px 0}.demo-mode .home{padding-top:16px}@keyframes morph{0%{opacity:.2;filter:brightness(1.8)}100%{opacity:1;filter:none}}@keyframes open{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes hop{50%{translate:0 -8px}}@keyframes speak{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@media(min-width:1650px){.studio .booth-art{max-height:620px}}
+@media(max-width:920px){.wrap{padding:0 22px}.home-grid{gap:20px}.home h1{font-size:clamp(50px,7vw,67px)}.route-item{padding:14px;gap:9px}.room svg.scene{height:auto}.demo-mode .scene{height:auto!important}.page h1{font-size:38px}.hero-demo{font-size:15px}.studio .booth-art{min-height:360px}.lab{grid-template-columns:1fr 1fr}.lab .scene{height:auto!important}.topline{align-items:flex-start}.utilities .ghost{font-size:.9rem}}
+@media(max-width:680px){.wrap{padding:0 14px}.mast{padding:12px 0}.logotype{font-size:29px}.edition{font-size:10px;letter-spacing:1.1px;padding-left:8px}.brand{gap:8px}.utilities{gap:4px}.utilities .ghost{padding:6px;min-height:38px;font-size:.79rem;gap:4px}.utilities .square{width:36px;min-height:36px}.home{padding-top:17px}.home-grid{grid-template-columns:1fr;gap:14px}.home h1{font-size:clamp(43px,10.3vw,65px);margin:9px 0 10px;letter-spacing:-.064em}.home h1 br{display:none}.home h1 br:after{content:' '}.cover-copy{padding:0}.lead{font-size:17px;max-width:none}.eyebrow{font-size:.66rem}.actions{margin-top:15px;gap:8px}.primary{min-height:43px;padding:11px 12px;font-size:14px}.hero-demo{font-size:13px;min-height:42px;padding:8px 10px}.studio{border-radius:18px}.studio .booth-art{min-height:0;height:clamp(260px,39vh,400px);width:100%}.studio .sticker{font-size:9px;top:10px;left:10px}.switcher{bottom:7px}.switcher button{font-size:11px;padding:5px 10px}.route{margin:14px 0 7px;border-radius:12px}.route-item{padding:9px 3px;gap:4px;flex-direction:column;text-align:center}.route-item b{font-size:12px}.route-item small{display:none}.route-pic{width:30px;height:30px;border-radius:8px}.route-pic svg{width:20px;height:20px}.foot{font-size:.66rem;padding-bottom:12px}.page{padding-top:14px}.page h1{font-size:33px}.topline{flex-direction:column;gap:7px;margin-bottom:10px}.topline .row{gap:5px}.topline button,.utility-row button{min-height:39px;padding:8px 11px;font-size:14px}.hint{font-size:.91rem}.rooms{grid-template-columns:1fr;gap:8px}.room.m-hidden{display:none}.mob-only{display:flex}.room-tabs{display:flex;gap:6px;margin:8px 0}.room-tabs button{flex:1;background:#e7edf9;color:#52627d;padding:8px;border-radius:8px;font-weight:650}.room-tabs button.active{background:#193465;color:white}.room-h{padding:8px 12px}.room svg.scene{height:clamp(250px,38vh,360px)}.compare-dock{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding-top:8px}.chip{font-size:.83rem;padding:6px 4px;min-height:36px;gap:4px}.chip svg{width:22px;height:22px}.evidence{gap:9px;grid-template-columns:1fr}.finding,.panel{padding:13px}.evidence p,.take{font-size:.93rem}.find-head{gap:6px}.lab{grid-template-columns:1fr;gap:10px}.lab .scene{height:240px!important}.trio{gap:5px}.version{border-radius:10px}.version svg.booth-art{height:clamp(125px,25vh,200px)}.version h3{font-size:.78rem;padding:8px}.concept{font-size:.68rem;margin:0 6px 7px}.talkpick{grid-template-columns:1fr}.bubble{font-size:.87rem;top:39px}.demo-mode .scene{height:225px!important}.demo-bar{gap:5px}.demo-bar span,.demo-bar button{font-size:.78rem}.demo-bar button{padding:7px}.modal{padding:17px}.page .minor{font-size:.66rem}}
+@media(min-width:681px){.room-tabs{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.route-item{background:white;text-align:left;border-radius:0}.route-item:hover{background:#f1f5ff}.route-item:focus-visible{outline-offset:-4px}.foot[hidden]{display:none}
+.scene .actorTravel{transform-origin:250px 385px}
+.scene[data-act=career] .actorTravel{animation:upstairs 1.15s ease-in-out both}
+@keyframes upstairs{0%{transform:none}36%{transform:translate(44px,-6px) scale(.97)}56%{transform:translate(78px,-21px) scale(.9)}72%{transform:translate(99px,-43px) scale(.83)}100%{transform:translate(122px,-75px) scale(.78)}}
+.scene[data-act=time] .ch-external .ch-arm-l{animation:ch-type .9s infinite alternate;transform-origin:60px 115px}.scene[data-act=time] .ch-external .ch-face-layer{animation:ch-read 2.4s infinite}.room.external .scene[data-act=time] .actorTravel{animation:desk-shift .7s ease-out both}
+@keyframes desk-shift{to{transform:translate(-47px,3px)}}
+.action-note{animation:note-in .4s ease both}.late-note{animation-delay:.75s}@keyframes note-in{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}.room .arriving{animation:person-in .8s ease-out both}@keyframes person-in{from{opacity:0;translate:100px 0}to{opacity:1;translate:0 0}}.share-file{animation:pass-sheet 2.9s .65s ease infinite both}@keyframes pass-sheet{0%,95%,100%{opacity:0;transform:translate(20px,0) rotate(6deg)}15%{opacity:1}70%{opacity:1;transform:translate(-40px,-13px) rotate(-5deg)}80%{opacity:0;transform:translate(-40px,-13px)}}.paper-route{animation:send-sheet 3s ease-in-out infinite}@keyframes send-sheet{0%{opacity:0;transform:none}15%{opacity:1}40%{transform:translate(115px,-96px) rotate(-14deg)}55%{transform:translate(115px,-96px) rotate(-14deg)}85%,100%{transform:translate(320px,-78px) scale(.8);opacity:0}}.outfit-before{pointer-events:none;animation:outfit-off .95s ease both}.outfit-after{animation:outfit-on .95s ease both}@keyframes outfit-off{0%,15%{opacity:1}100%{opacity:0}}@keyframes outfit-on{0%,15%{opacity:0}100%{opacity:1}}.rooms .room{animation:room-split .35s ease-out both;--entry:-10px}.rooms .room.internal{--entry:10px}@keyframes room-split{from{opacity:.5;translate:var(--entry) 0}to{opacity:1;translate:0 0}}
+@media(max-width:680px){.route-item{text-align:center}}
+
+/* HUMAN EDITION — game shell */
+:root{--ink:#121b49;--muted:#46557a;--line:#c8d6ff;--bg:#edf3ff;--deep:#120b80}body{background:#edf3ff}.wrap{max-width:1600px;padding-inline:clamp(16px,3vw,48px)}.mast{padding:10px 0;border:0}.logotype{font-style:normal;letter-spacing:-2px;font-size:38px}.edition{color:#15236e}.utilities .ghost{color:#2047a7}.solid,.demoNext{border-radius:8px;box-shadow:0 3px 0 #0037b7}.primary{background:#f91182;box-shadow:0 4px 0 #bf0060}.primary:hover{background:#e90075}.outline,.square{border-color:#a8bdf7;color:#1547bd}.hero-demo{color:white;border-color:#72a3ff;background:transparent}.hero-demo:hover{background:#256aff}#gameNav{display:flex;gap:3px;background:#dce7ff;padding:4px;border-radius:12px;overflow:auto;scrollbar-width:none}.navstep{flex:1;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 10px;border-radius:8px;background:transparent;color:#3f548b;font-size:13px;font-weight:750}.navstep span{font-size:10px;font-weight:800;letter-spacing:.06em;color:#5271c5}.navstep.current{background:#005bff;color:white;box-shadow:0 2px 0 #0042be}.navstep.current span{color:#d8e6ff}.navstep:disabled{opacity:.55}.navstep.current:disabled{opacity:1}.home{padding-top:16px}.home-grid{background:#005bff;border-radius:24px;padding:clamp(22px,3vw,48px);gap:20px;position:relative;overflow:hidden}.home-grid:before{content:'';position:absolute;inset:auto auto -160px -70px;width:340px;height:340px;border:44px solid #347dff;border-radius:50%;pointer-events:none}.cover-copy{z-index:1}.home h1{color:#fff;font-size:clamp(46px,5.7vw,91px);letter-spacing:-.065em}.home .oz{color:#fff;text-decoration:underline;text-decoration-color:#ff4b9d;text-decoration-thickness:.1em;text-underline-offset:.12em}.home .lead{color:#e4eeff}.home .eyebrow{color:#fff}.studio{border:3px solid #7baaff;background:#a9d8ff;box-shadow:8px 8px 0 #003fbf;border-radius:20px}.studio .booth-art{max-height: min(53vh,535px)}.studio .sticker{background:#f91182;border:0;color:white}.route{margin:14px 0 8px;border:0;gap:7px;background:transparent;overflow:visible}.route-item{border-radius:11px;border:1px solid #c5d5ff!important;box-shadow:0 3px 0 #d1dfff}.route-pic{background:#dbe8ff}.page{padding-top:12px}.page h1{font-size:clamp(30px,3.15vw,49px);color:#15215f;margin:3px 0}.topline{margin-bottom:10px}.room{border:2px solid #8aafff;border-radius:16px;box-shadow:0 4px 0 #c4d5fb}.room.internal{border-color:#8d9edb}.room-h{color:#fff;background:#005bff;border:0;padding:8px 14px;font-size:17px}.room.internal .room-h{background:#253780;color:#fff}.room.target .room-h{background:#005bff}.room-h span{font-size:10px;background:#ffffff25;padding:5px 8px;border-radius:5px}.room svg.scene{height:clamp(245px,40vh,470px)}.compare-dock{padding:10px 0 4px;gap:6px}.chip{border-color:#a9bdf1;border-radius:9px;padding:6px 12px;min-height:38px;box-shadow:0 2px 0 #cedcff}.chip.active{background:#005bff;color:white;border-color:#005bff;box-shadow:0 2px 0 #003eab}.chip svg{width:24px;height:24px}.hotspot{cursor:pointer;outline:none}.hot-halo{fill:#fff;opacity:.65}.hot-dot{fill:#005bff;stroke:white;stroke-width:1.6}.hotspot.selected .hot-dot,.hotspot:hover .hot-dot,.hotspot:focus .hot-dot{fill:#f91182}.hotspot.selected .hot-halo{fill:#ffb7d6;animation:halo 1.2s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes halo{50%{scale:1.3;opacity:.3}}.scene[data-focus=pay] .rm-pay .rm-hover,.scene[data-focus=career] .rm-career .rm-hover,.scene[data-focus=time] .rm-time .rm-hover,.scene[data-focus=learn] .rm-learn .rm-hover,.scene[data-focus=team] .rm-team .rm-hover,.scene[data-focus=process] .rm-process .rm-hover{scale:1.1;filter:drop-shadow(0 0 3px #f91182)}.scene[data-focus=process] .ch-jacket{filter:drop-shadow(0 0 2px #f91182)}.finding{padding:10px 15px;margin-top:8px;border:1px solid #bdceff;border-left:5px solid #005bff;border-radius:11px}.finding h2{font-size:22px}.symbol-note{font-size:12px;color:#51628d;margin-top:3px}.quick-evidence{gap:12px;margin:6px 0}.quick-evidence>div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;background:#eaf1ff;padding:7px 12px;border-radius:7px}.quick-evidence>div:nth-child(2){background:#e9e9fa}.quick-evidence strong{grid-column:1/-1;margin:0;font-size:11px}.quick-evidence b{font-size:clamp(25px,2.4vw,36px);line-height:1.03;letter-spacing:-.05em;color:#005bff;white-space:nowrap}.quick-evidence>div:nth-child(2) b{color:#263784}.quick-evidence span{font-size:13px;line-height:1.25}.take{font-size:14px}.theory{margin-top:5px;padding-top:5px;font-size:12px}.utility-row{margin-top:5px}.utility-row button{min-height:34px;padding:5px 8px}.panel{border:2px solid #b1c7ff;border-radius:16px;box-shadow:0 4px 0 #cfddff;padding:14px}.upgrade{background:#eaf1ff;border-color:#b9cdfd;border-radius:8px}.upgrade.applied{background:#d7e9ff;border-color:#83aeff}.upgrade .apply-sign{color:#005bff}.skill-progress{display:flex;gap:4px;margin:6px 0 12px}.skill-progress i{height:6px;flex:1;background:#d6e0f6;border-radius:5px}.skill-progress i.done{background:#005bff}.lab-toggle,.morph-controls{display:flex;gap:6px;justify-content:center;margin-top:8px}.lab-toggle button,.morph-controls button{min-height:36px;font-size:13px}.lab .scene{height:clamp(310px,49vh,540px)!important}.version{border:2px solid #a9bdf1}.version.target{border-color:#f91182}.version h3{color:#005bff}.version.target h3{color:#d1006c}.trio{margin:10px 0}.final-summary{max-width:none}.demo-bar{background:#14216b;margin-top:6px}.demo-mode .scene{height:clamp(230px,34vh,380px)!important}.demo-mode .finding{padding:8px 12px}.demo-mode .page{padding-top:6px}.modal.morph-modal{width:min(760px,calc(100vw - 24px))}.morph-stage{position:relative;overflow:hidden;background:#dce7ff;border-radius:12px;isolation:isolate}.morph-stage .room{margin:0;box-shadow:none;display:block}.morph-stage .room svg.scene{height:min(45vh,420px)}.morph-layer.after{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}.morph-stage.show-after .after{clip-path:inset(0)}.morph-stage.play .after{animation:reveal-morph 1.55s cubic-bezier(.4,0,.2,1) .25s both}.scanline{position:absolute;top:0;bottom:0;width:4px;background:#f91182;box-shadow:0 0 10px #f91182;opacity:0;pointer-events:none}.morph-stage.play .scanline{animation:scan 1.55s cubic-bezier(.4,0,.2,1) .25s both}@keyframes reveal-morph{to{clip-path:inset(0)}}@keyframes scan{0%{left:0;opacity:1}95%{opacity:1}100%{left:100%;opacity:0}}.bubble{max-width:none;top:auto;bottom:8px;left:8px;right:8px;background:#fff;border:2px solid #86a7ef;font-size:14px;box-shadow:0 3px 0 #647ab332}.bubble:after{display:none}.room .bubble{margin:0}.foot{padding:8px 0}.status{font-size:11px}.room-tabs button.active{background:#005bff}
+@media(min-width:1000px) and (max-height:780px){.room svg.scene{height:35vh}.home-grid{padding:22px 35px}.home h1{font-size:65px}.studio .booth-art{max-height:48vh}.lab .scene{height:42vh!important}.foot{padding:3px 0}.quick-evidence span{font-size:12px}}
+@media(max-width:680px){.wrap{padding-inline:10px}.mast{padding:8px 0}.logotype{font-size:28px}.navstep{font-size:10px;gap:3px;padding:7px 5px}.navstep span{display:none}.home-grid{padding:16px;gap:14px;border-radius:16px}.home h1{font-size:clamp(42px,10vw,62px)}.home .lead{font-size:16px}.studio{box-shadow:4px 4px 0 #003fbf}.studio .booth-art{height:280px}.route{gap:4px}.route-item{padding:7px 2px}.page h1{font-size:32px}.room svg.scene{height:clamp(245px,38vh,360px)}.room-h{font-size:15px}.compare-dock{gap:4px}.chip{font-size:11px;padding:4px;min-height:32px}.quick-evidence{grid-template-columns:1fr 1fr;gap:5px}.quick-evidence>div{display:block;padding:7px}.quick-evidence b{display:block;font-size:24px}.quick-evidence span{display:block;font-size:11px}.finding{padding:9px}.finding h2{font-size:19px}.status{font-size:10px}.lab .scene{height:280px!important}.bubble{font-size:12px}.morph-stage .room svg.scene{height:260px}.morph-controls button{font-size:11px;padding:6px}.utility-row .hint{font-size:12px}.trio .version h3{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.morph-stage.play .after{clip-path:inset(0)}.scanline{display:none}}
+
+/* Large-format guided game: one task, one main action. */
+body{background:#edf3ff;color:#15215f;font-size:18px}.wrap{max-width:980px;padding:0 24px 36px}.mast{padding:16px 0}.mast .logotype{font-size:38px;letter-spacing:-2px}.edition{font-size:12px}.utilities,#gameNav,#demoBar,.foot{display:none!important}.brand{cursor:pointer}.guide{position:sticky;top:8px;z-index:20;display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:14px;background:#fff;border:2px solid #005bff;border-radius:20px;padding:10px 15px 10px 10px;box-shadow:0 6px 0 #c0d3ff,0 10px 30px #152b6b18;margin:0 0 24px}.guide-mascot{width:74px;height:74px;overflow:visible}.guide-mascot .wave{transform-origin:75px 50px;animation:guidewave 2.6s ease-in-out infinite}@keyframes guidewave{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(-18deg)}75%,95%{transform:rotate(11deg)}}.guide-copy{min-width:0}.guide-name{font-size:12px;font-weight:850;letter-spacing:.07em;color:#005bff;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:3px}.guide-name small{font-size:11px;color:#58699c;font-weight:650;letter-spacing:0;text-transform:none}.guide-text{font-size:clamp(16px,2vw,21px);line-height:1.26;font-weight:720;letter-spacing:-.02em}.guide-actions{display:flex;gap:8px;align-items:center}.guide-next,.big-action{border:0;background:#f91182;color:white;font-size:18px;font-weight:800;min-height:54px;padding:13px 22px;border-radius:13px;box-shadow:0 4px 0 #bc0060;white-space:nowrap}.guide-back{display:grid;place-items:center;min-height:44px;width:44px;background:#e8efff;color:#005bff;border-radius:11px;font-size:23px}.guide-track{display:flex;gap:4px;margin-top:8px;max-width:140px}.guide-track i{height:4px;background:#dce7ff;flex:1;border-radius:6px}.guide-track i.done{background:#005bff}.g-cover{border-radius:24px;overflow:hidden;background:#005bff;padding:24px 24px 0;position:relative;text-align:center}.g-cover h1{font-size:clamp(38px,6.6vw,78px);line-height:1;letter-spacing:-.065em;color:#fff;max-width:15ch;margin:5px auto 10px}.g-cover p{color:white;font-weight:500;font-size:20px}.g-cover .studio{border:0;box-shadow:none;background:transparent;margin:18px auto 0;max-width:680px}.g-cover .booth-art{width:100%;height:auto;max-height:none;display:block}.g-cover .studio .booth-art{max-height:none}.g-cover .studio{border-radius:22px 22px 0 0}.g-cover .cover-call{display:inline-block;background:#f91182;border-radius:99px;color:#fff;padding:6px 16px;font-weight:800;font-size:13px;margin:6px 0 5px}.g-title{font-size:clamp(29px,4.7vw,49px);line-height:1.06;letter-spacing:-.05em;margin:8px 0 17px}.g-kicker{color:#005bff;font-weight:850;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 5px}.g-stack{display:flex;flex-direction:column;gap:22px}.g-card{border:2px solid #b2caff;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 5px 0 #d1dfff;scroll-margin-top:155px}.g-card .room{border:0;border-radius:0;box-shadow:none;display:block!important;background:#dce7ff}.g-card .room-h{font-size:clamp(20px,3vw,27px);padding:13px 20px;letter-spacing:-.025em;min-height:53px}.g-card .room-h span{display:none}.g-card .room.internal .room-h{background:#241c80}.g-card svg.scene{width:100%;height:auto!important;max-height:none;aspect-ratio:500/430;display:block}.g-card .hotspot:not(.selected){display:none}.g-card .hot-dot{r:12;fill:#f91182;stroke-width:2}.g-card .hot-halo{r:18;fill:#f91182;opacity:.3}.g-card .hotspot.selected .hot-halo{animation:halo 1.4s infinite}.g-card .room .bubble{display:none}.g-stat{display:flex;align-items:center;gap:20px;padding:20px 24px;border-top:1px solid #d5e0f8}.g-stat b{font-size:clamp(34px,6vw,58px);letter-spacing:-.06em;line-height:1;color:#005bff;white-space:nowrap}.g-stat p{font-size:clamp(16px,2.4vw,22px);line-height:1.25;font-weight:650;max-width:38ch}.g-stat.internal b{color:#251c80}.g-conclusion{padding:22px 25px;background:#005bff;color:white;border-radius:18px;margin:22px 0 14px;font-size:clamp(18px,2.7vw,24px);font-weight:750;line-height:1.3}.g-details{padding:12px 4px;color:#40537f;font-size:15px;line-height:1.5}.g-details summary{font-size:16px;color:#005bff}.g-details p{margin:8px 0}.g-select{width:100%;max-width:600px;font:inherit;color:#15215f;background:#fff;border:2px solid #b2caff;border-radius:12px;padding:14px;margin:0 0 18px}.g-quote{padding:20px 24px;font-size:21px;font-weight:650;line-height:1.4}.g-lab-info{background:white;border:2px solid #c1d3ff;border-radius:17px;padding:20px 22px;margin:17px 0}.g-lab-info h2{font-size:25px;line-height:1.12;margin-bottom:9px;letter-spacing:-.03em}.g-lab-info p{line-height:1.4}.g-lab-info .outline{margin-top:12px;font-size:16px;min-height:45px}.g-progress{display:flex;gap:6px;margin:12px 0 18px}.g-progress i{height:8px;flex:1;background:#d1ddfa;border-radius:9px}.g-progress i.done{background:#005bff}.g-final .version{border:0;border-radius:0;box-shadow:none}.g-final .version .booth-art{height:auto;max-height:none;aspect-ratio:305/463;width:100%;max-width:530px;margin:auto}.g-final .version h3{font-size:25px;padding:18px 22px;background:#005bff;color:white}.g-final .version.internal h3{background:#241c80}.g-final .version.target h3{background:#f91182}.g-final .version .concept{font-size:17px;margin:16px 22px}.g-end-note{color:#53628c;font-size:14px;text-align:center;margin:20px 0}.g-empty{font-size:17px;color:#42547f}.g-morph{position:relative}.g-morph .morph-layer.after{clip-path:inset(0 100% 0 0);animation:reveal-morph 1.2s .15s ease both}.g-morph .scanline{animation:scan 1.2s .15s ease both}.g-morph .room{display:block!important}.g-morph .room-h{display:none}.g-morph svg.scene{width:100%;height:auto!important}.g-morph{overflow:hidden;border-radius:20px;border:2px solid #9ab8ff}.g-morph .hotspots{display:none}.g-lab-info .measure{font-size:16px}
+@media(max-width:680px){.wrap{padding:0 12px 24px}.mast{padding:10px 0}.mast .logotype{font-size:30px}.edition{font-size:10px}.guide{top:5px;grid-template-columns:50px 1fr;gap:5px 10px;padding:9px 10px;border-radius:15px;margin-bottom:18px}.guide-mascot{width:50px;height:55px}.guide-name{font-size:10px}.guide-text{font-size:16px}.guide-actions{grid-column:1/-1;justify-content:stretch}.guide-next{flex:1;font-size:16px;min-height:44px;padding:10px 12px}.guide-back{min-height:42px;width:42px}.guide-track{display:none}.g-cover{padding:20px 10px 0;border-radius:18px}.g-cover p{font-size:16px}.g-cover .studio{margin-top:14px}.g-card{border-radius:15px;scroll-margin-top:165px}.g-card .room-h{padding:10px 12px;font-size:20px;min-height:42px}.g-stat{padding:14px 12px;gap:11px}.g-stat b{font-size:34px}.g-stat p{font-size:16px}.g-stack{gap:17px}.g-conclusion{padding:15px}.g-quote{font-size:17px;padding:15px}.g-lab-info{padding:16px}.g-lab-info h2{font-size:23px}.g-final .version h3{font-size:22px;padding:12px}.g-final .version .concept{font-size:15px}.g-final .version .booth-art{max-width:none}.g-select{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.g-morph .morph-layer.after{clip-path:inset(0);animation:none}.guide-mascot .wave{animation:none}}
+
+/* UX refinement: predictable vertical reading order, no overlay on characters. */
+body{background:#edf3ff}.wrap{max-width:900px}.mast{padding:10px 0}.guide{top:6px;margin-bottom:18px;padding:8px 12px;gap:12px;grid-template-columns:58px minmax(0,1fr) auto;box-shadow:0 4px 0 #c0d3ff,0 8px 20px #152b6b14}.guide-mascot{width:58px;height:58px}.guide-text{font-size:17px;font-weight:650;line-height:1.28}.guide-name{font-size:11px}.guide-next{font-size:16px;min-height:48px;padding:11px 16px;white-space:normal;max-width:240px}.g-title{font-size:clamp(29px,4vw,40px);margin:5px 0 12px}.g-kicker{font-size:12px}.g-card{scroll-margin-top:115px}.g-card .room-h{font-size:23px;min-height:44px;padding:9px 18px}.g-card .room{background:#dcecff}.g-card .room.internal{background:#e7e5f5}.g-card svg.scene{width:100%;height:auto!important;max-height: min(56vh,530px);aspect-ratio:500/430;display:block;margin:auto}.g-card .scene [data-topic]{filter:none!important}.hotspots{display:none!important}.g-card .scene[data-focus=""] [data-topic],.booth-art [data-topic]{cursor:default!important}.g-card .scene[data-focus=""] [data-topic]:hover,.booth-art [data-topic]:hover{filter:none!important}.g-stat{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}.stat-value{display:flex;gap:14px;align-items:center;min-width:0}.g-stat b{font-size:clamp(30px,5vw,46px)}.g-stat p{font-size:17px;font-weight:600}.symbol-button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:750;color:#004bd4;background:#eaf1ff;border:1px solid #bad0ff;border-radius:12px;min-height:46px;padding:9px 12px;flex-shrink:0}.symbol-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#005bff;color:white;font:700 15px Georgia,serif}.symbol-button:hover{background:#dce8ff}.inline-conclusion{margin:0;border-radius:0;padding:14px 18px;background:#005bff;font-size:17px}.g-cover h1{font-size:clamp(36px,5.5vw,62px)}.g-cover .studio .booth-art{max-height:55vh!important}.g-cover .studio{margin-top:12px}.g-lab-info{padding:15px 18px;margin:12px 0}.g-final .version .booth-art{max-height:55vh;width:100%}.modal{padding:22px}.modal .symbol-explain{font-size:19px;font-weight:750;margin:12px 0 16px}.modal-side{font-size:13px;font-weight:800;color:#005bff;margin:8px 0}.modal-take{margin-top:14px;padding-top:14px;border-top:1px solid #cbd6eb}.modal-next{width:100%;max-width:none;margin-top:18px}.g-card .room:not(.external) .room-h{color:#fff}.g-card .room.target .room-h{background:#005bff;color:#fff}.g-card .room.external .room-h{color:#fff}.g-quote{font-size:18px;padding:14px 18px}.g-stack{gap:16px}.g-details{padding:10px 2px}.g-final .version .booth-art{aspect-ratio:auto}.guide-back{flex:none}.guide-actions{flex-shrink:0}.g-lab-info .outline{white-space:normal}
+@media(max-width:680px){.wrap{padding:0 12px 20px}.guide{grid-template-columns:43px 1fr;gap:5px 8px;top:4px;padding:8px 9px;margin-bottom:14px}.guide-mascot{width:43px;height:48px}.guide-text{font-size:15px}.guide-name{font-size:10px}.guide-next{min-height:44px;font-size:15px;max-width:none}.guide-actions{grid-column:1/-1}.g-card{scroll-margin-top:150px}.g-card .room-h{min-height:38px;font-size:19px;padding:8px 12px}.g-card svg.scene{max-height:none;aspect-ratio:500/430}.g-stat{display:grid;gap:10px;padding:12px}.stat-value{gap:10px}.g-stat b{font-size:clamp(27px,8vw,40px)}.g-stat p{font-size:15px}.symbol-button{justify-self:start;min-height:44px;font-size:14px}.inline-conclusion{font-size:16px;padding:12px}.g-cover .studio .booth-art{max-height:52vh!important}.g-cover .studio{margin-top:8px}.g-cover h1{font-size:clamp(35px,10vw,50px)}.g-quote{font-size:16px;padding:12px}.g-title{font-size:32px}.modal{padding:17px}.g-final .version .booth-art{max-height:52vh}.g-final .version h3{font-size:20px}}
+
+/* Clear comparison captions: meaning first, evidence second. */
+.g-card .room.m-hidden{display:block!important}.g-card .room{border-radius:0;border:0}.g-card .room-h span{display:none}.g-card .room-h{font-weight:780}.g-stat,.g-stat.internal{display:block;padding:18px 22px 20px;background:#fff;color:#15215f}.compare-copy h2{font-size:clamp(21px,3vw,27px);line-height:1.15;letter-spacing:-.03em;margin:0 0 6px}.g-stat .visual-meaning{font-size:16px;line-height:1.42;font-weight:450;color:#52617d}.g-stat .stat-value{display:block;border-top:1px solid #e1e9fa;padding-top:12px;margin-top:12px}.g-stat .stat-value b{display:block;color:#005bff;font-size:clamp(27px,4.5vw,41px);line-height:1.1;letter-spacing:-.04em;margin-bottom:5px;white-space:normal}.g-stat.internal .stat-value b{color:#34418c}.g-stat .stat-value p{font-size:17px;font-weight:560;line-height:1.4;margin:0;max-width:65ch;color:#26375f}.inline-conclusion{padding:16px 22px;line-height:1.4;font-size:18px}.conclusion-label{display:block;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.86;margin-bottom:4px}.g-card .scene [data-topic]{cursor:default!important}.g-card .scene [data-topic][tabindex="0"]{cursor:pointer!important}.g-card .scene [data-topic][tabindex="0"]:hover,.g-card .scene [data-topic][tabindex="0"]:focus-visible{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #005bff)!important}.g-card .scene [data-topic][tabindex="0"]:focus-visible{outline:none}.g-card .scene [data-topic][tabindex="0"]:focus-visible>path{stroke:#005bff;stroke-width:2}.g-title{margin-bottom:16px}.g-card{overflow:hidden}.g-end-note{line-height:1.4}.g-quote{margin:0}.g-details summary{padding:8px 0}.guide-next:focus-visible,.guide-back:focus-visible{outline-offset:3px}.g-final .g-card{scroll-margin-top:130px}.g-card .scene{object-fit:contain}.g-card .room.external .room-h{background:#005bff}.g-card .room.internal .room-h{background:#292c6d}
+@media(max-width:680px){.g-stat,.g-stat.internal{padding:15px 15px 16px}.compare-copy h2{font-size:21px}.g-stat .visual-meaning{font-size:15px}.g-stat .stat-value p{font-size:16px}.g-stat .stat-value b{font-size:29px}.inline-conclusion{font-size:16px;padding:14px 15px}.g-final .g-card{scroll-margin-top:155px}.guide-text{font-size:15px}.g-card .room-h{font-size:20px}}
+
+.g-stat .stat-value b.long-stat{font-size:clamp(22px,3.3vw,31px);letter-spacing:-.03em}.g-stat .visual-meaning{max-width:none}.g-stat .stat-value p{max-width:none}.g-stat .compare-copy{min-width:0}.g-card .room-h{line-height:1.2}.g-card .g-stat .stat-value{min-width:0}
+@media(min-width:681px){.g-stat,.g-stat.internal{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;padding:17px 22px}.g-stat .stat-value{border-top:0;border-left:1px solid #e1e9fa;padding:0 0 0 18px;margin:0}.g-stat .stat-value b{font-size:clamp(27px,3.4vw,36px)}.g-stat .stat-value b.long-stat{font-size:clamp(22px,2.4vw,27px)}.g-stat .stat-value p{font-size:16px}.g-card svg.scene{max-height:min(53vh,530px)}}
+
+/* Art direction and motion: stable joints, more contrast, no off-screen motion. */
+body{background:#edf3ff}.wrap{max-width:970px}.g-card{border:1px solid #c2d3ff;border-radius:22px;box-shadow:0 6px 0 #d5e0ff;overflow:hidden}.g-card .room-h{color:#fff;background:#005bff;font-size:21px;letter-spacing:-.02em}.g-card .room.internal .room-h{background:#202a79;color:white}.g-card .room.target .room-h{background:#005bff;color:white}.g-card .room{background:#c9e6ff}.g-card .room.internal{background:#dbdff4}.g-card svg.scene{max-height:min(56vh,550px)}.g-card .scene{isolation:isolate}.g-card .scene [data-topic]:hover{cursor:default}.g-card .scene [data-topic][tabindex]:hover{cursor:pointer;filter:brightness(1.035)!important}.g-card .scene [data-topic][tabindex]:focus-visible{outline:2px solid #f91182;outline-offset:2px}.outside-evidence{padding:14px 22px 16px;background:#f2f6ff;border-top:1px solid #dce6fc}.outside-label{font-size:12px;font-weight:750;color:#405782;letter-spacing:.015em;margin-bottom:5px}.outside-label a,.source-panel a{color:#0051d7;text-decoration:underline;text-underline-offset:2px}.outside-evidence b{font-size:clamp(23px,3vw,30px);color:#005bff;letter-spacing:-.035em}.outside-evidence p{font-size:15px;color:#30416b;margin-top:4px;line-height:1.45}.g-conclusion.inline-conclusion{border-radius:0;margin:0;padding:16px 22px;background:#0d2471;color:#fff}.conclusion-label{display:block;color:#a6d0ff;font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:800;margin-bottom:6px}.final-insight{padding:22px}.final-insight h2{font-size:clamp(24px,4vw,36px);line-height:1.1;margin-bottom:12px}.final-insight p{font-size:17px;line-height:1.45}.final-pillars{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.final-pillars span{font-size:13px;border:1px solid #b7caff;background:#fff;color:#15215f;border-radius:8px;padding:8px 10px}.source-panel{margin-top:16px}.source-panel p{font-size:14px;line-height:1.5}.scene-paused,.scene-paused *{animation-play-state:paused!important}.ch .ch-face-layer{animation:none!important}.ch .ch-hair{animation:none!important}.ch .ch-brows{animation:none!important}.ch .ch-mouth{animation:none}.ch .ch-breath{transform-origin:100px 100px;animation:ch-breathe-natural 4.2s ease-in-out infinite}@keyframes ch-breathe-natural{0%,100%{transform:translateY(0)}50%{transform:translateY(-.55px)}}.ch .ch-lids{animation:ch-softblink 5.2s linear infinite}@keyframes ch-softblink{0%,41%,44%,100%{transform:scaleY(1)}42.2%,42.8%{transform:scaleY(.10)}}
+.scene[data-act=career] .actorTravel{animation:career-approach 1.18s linear both;transition:none}.scene[data-act=career] .ch-leg-a,.scene[data-act=career] .ch-leg-b{animation-duration:.295s;animation-iteration-count:4;animation-timing-function:ease-in-out}.scene[data-act=career] .ch-pose{animation:grounded-step .295s ease-in-out 4}.scene[data-act=career] .ch-arm-l{animation-duration:.295s;animation-iteration-count:4}@keyframes career-approach{0%{transform:translate(0,0)}100%{transform:translate(48px,0)}}@keyframes grounded-step{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8px)}}.scene .actorTravel{transition:transform .35s ease-out}.room.external .scene[data-act=time] .actorTravel{animation:desk-shift .55s ease-out both}.guide{box-shadow:0 3px 0 #b8cdff,0 8px 20px #13265b12}.guide-next{background:#005bff;box-shadow:0 3px 0 #063bac}.guide-next:hover{background:#004de0}.guide-name small{font-variant-numeric:tabular-nums}.g-select{min-height:48px}.g-final .version h3{background:#005bff;color:#fff}.g-final .version.internal h3{background:#202a79;color:#fff}.g-cover .studio{border:0}.g-card .room-h span{display:none}.modal{max-width:min(620px,calc(100vw - 24px))}.modal .outside-evidence{margin:12px 0;border-radius:12px;padding:12px}.g-end-note{font-size:12px}
+@media(max-width:680px){.g-card{border-radius:15px}.g-card .room-h{font-size:19px}.g-card svg.scene{max-height:none}.outside-evidence{padding:12px 15px}.outside-evidence p{font-size:14px}.g-conclusion.inline-conclusion{padding:15px}.final-insight{padding:16px}.final-insight p{font-size:16px}.guide-next{box-shadow:0 2px 0 #063bac}.guide{position:sticky;top:3px}.g-card{scroll-margin-top:160px}}
+@media(prefers-reduced-motion:reduce){.scene[data-act=career] .actorTravel{animation:none!important;transform:none!important}.scene-paused,.scene-paused *{animation-play-state:running!important}}
+
+.g-card>.symbol-button{margin:0 22px 12px;border:0;background:#e8f0ff;color:#0646ba;font-weight:700;padding:9px 13px;border-radius:9px;font-size:14px;min-height:42px}@media(max-width:680px){.g-card>.symbol-button{margin:0 15px 12px}}
+</style></head><body><div class="wrap"><header class="mast"><button class="brand" id="brand" data-action="home" aria-label="Ozon Human Edition — на заставку"></button><div class="utilities" id="utilities"></div></header><div id="gameNav" hidden></div><div id="demoBar" hidden></div><div id="guide" class="guide" aria-live="polite"></div><main id="game"></main><footer class="foot" id="foot" hidden></footer></div><dialog class="modal" id="modal"></dialog><noscript>Для запуска игры включи JavaScript в браузере.</noscript><script>/* Each instance has its own paint servers and independently posed joints. */
+function character(mode, uid) {
+  const office = mode === 'internal', target = mode === 'target';
+  const id = name => uid + '-figure-' + name;
+  const paint = name => 'url(#' + id(name) + ')';
+  const path = (d, fill, extra = '') => '<path d="' + d + '" fill="' + fill + '" ' + extra + '/>';
+  const stroke = (d, color, width = 1.15, extra = '') => path(d,'none','stroke="'+color+'" stroke-width="'+width+'" '+extra);
+  const el = (x,y,rx,ry,c,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" '+extra+'/>';
+  const grad = (name,colors,x2='1',y2='0.5')=>'<linearGradient id="'+id(name)+'" x1="0" y1="0" x2="'+x2+'" y2="'+y2+'">'+colors.map(([offset,color])=>'<stop offset="'+offset+'" stop-color="'+color+'"/>').join('')+'</linearGradient>';
+  const outlined = (d,fill,color,width=1.5)=>path(d,fill,'stroke="'+color+'" stroke-width="'+width+'"');
+  const coat = paint('coat'), pants = paint('pants'), skin = paint('skin'), hair = paint('hair');
+  const ink = '#302135', hairInk='#312235', coatInk=office?'#18233b':'#1c3688';
+  const blueShadow=office?'#25304f':target?'#174b99':'#2146bd';
+  const blueLight=office?'#596585':target?'#6caddc':'#76a8ff';
+  const topCoat = office?['#526694','#33466f','#222f56','#1e2947']:target?['#74b9ff','#327fff','#005bff','#1746b5']:['#75aaff','#2675ff','#005bff','#1545bb'];
+  const pantsColors=office?['#515970','#3b4860','#2c374d','#202d42']:target?['#6a9cce','#5586bc','#3c6a9f','#294774']:['#6a739c','#525e88','#424f79','#323e64'];
+  const palettes='<defs>'+
+    grad('coat',[[0,topCoat[0]],[.27,topCoat[1]],[.65,topCoat[2]],[1,topCoat[3]]])+
+    grad('pants',[[0,pantsColors[0]],[.3,pantsColors[1]],[.72,pantsColors[2]],[1,pantsColors[3]]])+
+    grad('skin',[[0,'#ffdebd'],[.42,'#fac7a3'],[.76,'#edac8b'],[1,'#da8c75']],'.93','.42')+
+    grad('face',[[0,'#ffe3bd'],[.44,'#ffd3ab'],[.82,'#f3b392'],[1,'#e39780']],'.72','.7')+
+    grad('hair',[[0,'#835143'],[.26,'#664032'],[.56,'#493044'],[1,'#33243c']],'.78','.7')+
+    grad('hair2',[[0,'#ad7152'],[.4,'#80503f'],[1,'#4e3243']],'.85','.44')+
+    grad('bag',[[0,'#ff7fad'],[.42,'#ff398e'],[1,'#c71d70']],'.8','.8')+
+    grad('shoe',[[0,'#fffdf3'],[.45,'#eee9df'],[1,'#c5c6cf']],'.52','1')+
+    grad('eye',[[0,'#3b2734'],[.48,'#715144'],[1,'#bb8761']],'0','1')+
+    '</defs>';
+  function eye(x,y,mirror) {
+    return '<g transform="translate('+x+' '+y+') scale('+(mirror?-1:1)+' 1)"><g class="ch-lids">'+
+      path('M-10 0Q-7-5.8 0-5.8Q6-5.8 10 0Q5 4.3 0 4.3Q-6 4.3-10 0Z','#fffaf6')+
+      el(0,-.5,4.2,4.6,paint('eye'))+el(0,-.6,2.4,3.2,'#302334')+
+      el(-1.25,-2.35,1.35,1.3,'#fff')+el(1.7,1.3,.65,.65,'#ffe7c9')+
+      stroke('M-10 0Q-6.5-6.5 0-6.5Q6-6.5 10 0','#49313d',1.45)+
+      stroke('M-9.5-.3l-1.6-2M-8.6 1.5Q-4.8 4.5 0 4.5','#85535a',.8)+'</g></g>';
+  }
+  const bangs=office||target?
+    outlined('M62 50C59 31 65 15 83 11C101 2 122 9 132 25C138 36 137 48 132 57L127 56C126 41 117 30 100 23C91 37 77 41 69 51L68 62Z',hair,hairInk,1.4)+
+    stroke('M68 34Q77 17 95 14M104 15Q123 20 130 40','#ad795b',1.5):
+    outlined('M60 56C54 39 61 19 76 12C91 2 113 5 125 15C140 27 142 47 134 65L129 63C128 46 120 33 112 26C103 36 85 40 73 43C68 47 66 54 67 62Z',paint('hair2'),hairInk,1.4)+
+    stroke('M64 37Q70 19 88 14M74 34Q91 19 104 17M118 20Q131 31 132 44','#c88e69',1.6)+
+    stroke('M67 47Q80 41 93 38','#684132',1.1);
+  const bun=office||target?outlined('M87 26C79 15 85 5 99 4C114 0 128 8 126 21C124 31 112 35 103 32Z',paint('hair2'),hairInk,1.5)+stroke('M92 15Q102 5 115 12','#b17d5a',1.5):'';
+  const backHair=office||target?
+    outlined('M61 49C54 26 70 12 96 10C120 8 139 23 139 46C139 69 128 87 111 92H89C70 86 60 68 61 49Z',hair,hairInk,1.6):
+    outlined('M63 31C72 10 94 6 113 10C135 15 142 33 138 54C135 71 143 84 146 99C150 116 138 132 125 133L119 128Q100 141 80 130Q67 136 55 127C44 121 51 108 49 97C46 82 59 69 58 54Z',hair,hairInk,1.7)+
+    stroke('M61 70Q48 92 59 119M132 68Q145 99 132 122','#a46c54',1.7)+stroke('M64 83Q59 103 66 120M136 86Q140 104 134 113','#724856',1.2);
+  const face='<g class="ch-head">'+bun+'<g class="ch-hair">'+(office||target?backHair:'')+'</g><g data-topic="face">'+
+    outlined('M68 53C62 48 59 55 62 63Q65 71 72 68Z',skin,'#a6665d',1.1)+
+    outlined('M132 53C138 48 141 55 138 63Q135 71 128 68Z',skin,'#a6665d',1.1)+
+    outlined('M68 46C68 29 82 20 100 20C118 20 132 29 132 46L131 61C130 75 119 89 107 93Q100 96 93 93C81 89 70 75 69 61Z',paint('face'),'#9c665c',1.15)+
+    path('M71 64Q76 81 93 91Q100 95 107 91Q85 91 76 70Z','#e4a087','opacity=".48"')+
+    el(80,65,5,2.4,'#e88d89','opacity=".28"')+el(120,65,5,2.4,'#e88d89','opacity=".28"')+
+    '<g class="ch-brows">'+stroke(office?'M77 44Q85 40 94 44M106 44Q115 40 123 44':'M77 44Q85 39 94 43M106 43Q115 39 123 44','#664151',2.4)+'</g>'+
+    eye(85.5,53,false)+eye(114.5,53,true)+
+    path('M100 55Q97 61 97 64Q100 66 103 64Q102 59 100 55Z','#e5a087','opacity=".53"')+
+    stroke('M97.3 64.4Q100 66.2 102.7 64.4','#bc796d',.9)+el(100,62,1.6,1.2,'#ffe2c6')+
+    '<g class="ch-mouth">'+(office?stroke('M92 74Q100 78 108 74','#975365',1.8)+path('M96 77Q100 79 104 77','#e9a097'):
+    path('M89 72Q100 76 111 72Q107 82 100 82Q93 82 89 72Z','#8d4358')+path('M92 73.1Q100 76 108 73.1Q105 76.8 100 77Q95 76.8 92 73.1Z','#fff9f3')+path('M95 79.5Q100 77.5 105 79.5Q100 82 95 79.5Z','#e59598'))+'</g>'+
+    el(65.5,69,2.3,2.3,'#f8cb72','stroke="#b78747" stroke-width=".7"')+el(134.5,69,2.3,2.3,'#f8cb72','stroke="#b78747" stroke-width=".7"')+
+    '<g class="ch-hair">'+bangs+'</g></g></g>';
+  const neck=outlined('M88 82L88 99L77 107Q83 122 100 128Q117 122 123 107L112 99L112 82Z',skin,'#985f55',1.45)+
+    path('M88 85Q96 95 110 90L111 95Q104 103 89 103Z','#d58e78');
+  const trousers='<g class="ch-trousers" data-topic="career">'+
+   '<g class="ch-leg ch-leg-b">'+outlined(office?
+     'M94 198Q116 197 133 202C140 220 140 245 137 272L132 309L134 362L113 364L107 310L104 277L91 246Z':
+     'M95 196Q118 194 133 199C140 213 143 232 141 255L137 302L145 361Q128 368 108 364L102 304L93 259L86 226Z',pants,'#303a54',1.75)+
+     path(office?'M111 218Q120 235 116 258L113 309L122 361L113 361L107 310L104 277L97 244Z':'M111 218Q119 233 116 252L116 296L122 326L116 363L109 362L102 303L95 255Z',pantsColors[3])+
+     stroke(office?'M129 226L125 304L128 357':'M131 226Q132 266 128 300L135 360',pantsColors[0],1.3)+
+     (office?heel(113,358,0):sneaker(109,357,0))+'</g>'+
+   '<g class="ch-leg ch-leg-a">'+outlined(office?
+     'M68 196L106 195C112 217 104 242 98 267L87 307L79 363L58 362L61 309L68 263C65 235 60 216 68 196Z':
+     'M70 192Q91 193 110 195C115 217 106 239 99 261L85 308L81 362Q64 368 43 361L53 309L64 259C61 239 62 212 70 192Z',pants,'#303a54',1.75)+
+     path(office?'M71 216L78 223L73 266L65 303L62 360L58 360L62 306L68 263Z':'M71 215L79 216C75 235 78 247 72 264L63 304L54 361L44 360L54 308L65 257Z',pantsColors[0])+
+     stroke(office?'M91 225L85 264L75 305L65 356':'M94 224Q91 246 83 267L74 303L65 356',pantsColors[2],1.5)+
+     stroke('M77 214Q75 224 66 228',pantsColors[3],1.3)+
+     (office?heel(57,358,1):sneaker(45,357,1))+'</g></g>';
+  function sneaker(x,y,flipped) {
+    const tr=flipped?'translate('+(x+36)+' '+y+') scale(-1 1)':'translate('+x+' '+y+')';
+    return '<g transform="'+tr+'" data-topic="time">'+
+      outlined('M3 5Q15 7 27 2L29 16Q32 21 41 24Q49 26 48 32Q47 36 35 36L2 35Q-2 31 0 23Z',paint('shoe'),'#44455d',1.55)+
+      path('M4 10Q9 15 14 14L21 6L27 5L29 13L23 16Q19 22 17 26L4 25Z','#f4f3ec')+
+      stroke('M4 21Q9 26 18 25L27 18','#8b9bb3',2.1)+
+      path('M3 24Q8 28 14 28L10 30L2 28Z',office?'#847b98':'#5078cf')+
+      stroke('M23 13L29 12M25 16L31 15M27 19L33 18','#fffdf4',2.4)+
+      outlined('M0 29Q5 32 19 32L40 31Q45 31 48 29L48 33Q45 37 33 37L3 36Q-1 35 0 29Z','#d9dce0','#666979',.9)+'</g>';
+  }
+  function heel(x,y,flipped) {
+    const tr=flipped?'translate('+(x+23)+' '+y+') scale(-1 1)':'translate('+x+' '+y+')';
+    return '<g transform="'+tr+'" data-topic="time">'+
+      outlined('M4 1L19 1L19 12Q18 19 27 22L37 29L31 32L4 25L1 15Z',skin,'#ad776a',1.1)+
+      outlined('M1 15Q5 20 11 19Q20 28 27 24L39 29Q42 32 38 34L22 34Q12 32 8 24L4 25L3 35L0 35L0 25Q-2 21 1 15Z','#36364d','#262a40',1.45)+
+      stroke('M24 31L35 31','#626278',1.5)+'</g>';
+  }
+  const shirt='<g class="ch-shirt">'+
+    outlined('M78 104Q86 108 94 108Q107 109 116 102Q132 111 132 131L128 178L133 200Q102 210 68 198L74 172L65 137Q62 119 78 104Z','#faf6ee','#9e9bac',1.3)+
+    path('M75 143Q82 157 82 171L75 193L96 198L70 199Z','#d6d4d7')+
+    stroke('M84 107Q94 118 111 108M78 190Q93 194 105 191','#c5c2c7',1.3)+
+    outlined('M69 195Q95 200 129 193L131 200Q103 207 67 201Z','#32384f','#252d41',1.2)+
+    outlined('M96 197L105 197L105 202L96 202Z','none','#d1ba87',1.35)+'</g>';
+  const jacket='<g class="ch-jacket" data-topic="process">'+
+    outlined('M74 103L86 98Q83 120 83 148L84 181Q82 202 75 220Q62 224 52 215L62 174L56 132Q52 116 62 109Z',coat,coatInk,1.8)+
+    outlined('M112 99Q123 99 135 106L142 111L137 161L145 206Q142 218 123 220L113 206L102 167Q99 151 110 127Z',coat,coatInk,1.8)+
+    path('M59 131Q65 141 69 153L65 177L58 214L53 214L61 174Z',blueShadow)+
+    path('M131 125Q135 143 132 161L138 204L142 208L137 161L141 119Z',blueShadow)+
+    outlined('M78 101L86 98L82 155L76 174L74 147L68 132L75 127L69 123Z',topCoat[1],coatInk,1.35)+
+    outlined('M115 99L124 103L126 117L118 124L123 128L106 151L102 166Q99 150 107 128Z',topCoat[1],coatInk,1.35)+
+    stroke('M72 121L79 107M120 105L122 114M105 162L110 148',blueLight,1.4)+
+    outlined('M58 188L73 190L71 195L57 193Z',blueShadow,coatInk,1)+
+    outlined('M119 186L138 181L139 186L121 191Z',blueShadow,coatInk,1)+
+    el(107,172,1.75,2.05,'#c7c7d6')+el(110,185,1.7,1.9,'#c7c7d6')+
+    (office?'<g data-topic="process">'+stroke('M113 100Q121 104 123 127','#b1cada',1.65)+
+      outlined('M115 125L132 123L134 144L116 146Z','#f4f4e9','#384962',1)+
+      path('M115 125L132 123L132 129L116 130Z','#4a89dd')+el(121,134,2,2,'#aaaaaf')+
+      stroke('M125 133L130 132M120 140L130 139','#98a3b2',1.1)+'</g>':
+      outlined('M115 114L119 111L120 115L124 115L121 118L122 122L118 120L115 122L115 118L112 117Z','#ffd574','#795c58',.7))+'</g>';
+  const leftArm='<g class="ch-arm-l">'+
+    outlined('M61 109Q50 109 46 124C43 136 41 154 39 171Q37 182 40 195L43 211L58 209L59 174L65 144Q73 124 68 114Z',coat,coatInk,1.8)+
+    path('M47 132L47 157Q44 175 46 187L47 206L43 208L40 192Q38 180 41 164Z',blueShadow)+
+    stroke('M55 124Q48 147 47 157M41 181Q45 178 50 179',blueLight,1.35)+
+    outlined('M42 205L58 202L59 210L43 213Z',topCoat[1],coatInk,1.15)+
+    path('M44 211L58 208L58 214L45 217Z','#f1e9e3')+
+    '<g class="ch-hand-l" data-topic="'+(office?'time':'pay')+'">'+
+    outlined('M45 215L57 212Q58 216 61 220L65 225Q67 229 64 230Q62 230 58 225L58 236Q57 240 55 239L53 237Q50 240 48 237L46 236Q44 236 43 231L42 225Z',skin,'#a76c64',1.35)+
+    stroke('M47 227L48 235M51 227L53 236M55 226L55 235','#c08272',1)+
+    (office?outlined('M43 213L57 210L58 214L44 217Z','#666b80','#52485a',.9)+el(48,214,3,3.1,'#dde4e3','stroke="#877359" stroke-width="1"'):'')+'</g></g>';
+  const upperRight='<g class="ch-arm-r">'+
+    outlined('M135 107Q146 108 151 122L163 145L168 155Q171 164 161 170Q154 174 148 169L132 146Q125 136 126 123Q126 111 135 107Z',coat,coatInk,1.8)+
+    path('M132 118Q132 135 139 146L155 165Q158 171 164 166Q158 173 151 169L134 148Q127 138 127 128Z',blueShadow)+
+    stroke('M140 112Q145 116 147 123M150 154L158 162',blueLight,1.4)+
+    '<g class="ch-fore-r">'+
+     outlined('M151 158Q155 153 160 148L171 130L184 136L177 156Q172 169 165 172Q155 177 149 170Q145 164 151 158Z',coat,coatInk,1.7)+
+     path('M149 163Q154 171 161 168L177 147Q172 168 164 171Q154 174 150 169Z',blueShadow)+
+     outlined('M170 131L173 125L186 131L184 138Z',topCoat[1],coatInk,1.15)+
+     path('M173 126L176 121L186 126L185 132Z','#f2ebdf')+
+     '<g class="ch-hand-r">'+
+     outlined('M176 124Q174 119 172 114L168 106Q167 103 169 102Q171 101 174 105L177 109L176 99Q176 93 178 92Q180 91 181 94L182 103L183 91Q184 88 186 89Q188 90 187 94L187 104L189 94Q190 91 192 92Q194 93 192 100L191 108L194 101Q196 99 197 101Q198 103 196 109L192 119Q189 125 185 128Z',skin,'#9b655c',1.25)+
+     stroke('M178 109Q180 115 183 116M190 111Q186 109 183 110M181 102L182 106M187 103L186 107','#ca8a77',1.05)+'</g></g></g>';
+  const officeArm='<g class="ch-arm-r-office">'+
+    outlined('M134 107Q145 107 149 122L157 146Q160 158 154 163Q148 166 142 157L132 139C127 128 124 115 134 107Z',coat,coatInk,1.7)+
+    path('M129 119Q131 139 144 154L151 160Q145 164 140 154L131 137Z',blueShadow)+
+    '<g class="ch-fore-office">'+
+    '<g class="ch-folder" data-topic="process" transform="rotate(-12 123 159)">'+
+    outlined('M108 132L136 132Q139 132 139 135L139 177L107 177L105 134Z','#526782','#263b55',1.5)+
+    path('M109 135H136V172H109Z','#dfe7ed')+path('M113 140H132V143H113Z','#8299b2')+
+    stroke('M113 149H130M113 153H126M113 157H130','#9caec0',1.1)+
+    outlined('M115 131H128V136H115Z','#c6ad79','#807659',1)+'</g>'+
+    outlined('M152 147Q151 145 146 146L129 154L133 164L148 164Q158 162 157 155Z',coat,coatInk,1.5)+
+    path('M131 153L126 155L130 165L135 163Z','#eae9e5')+
+    outlined('M128 155L123 153L120 149Q118 147 116 148Q115 150 118 153L111 153Q106 154 108 156L109 157Q106 159 109 160Q108 162 111 163Q111 165 114 165L122 166L131 163Z',skin,'#9d675f',1.3)+
+    stroke('M110 157L117 157M111 160L117 160M113 163L118 163','#c08776',.9)+'</g></g>';
+  const purse=!office&&!target?'<g class="ch-purse" data-topic="pay">'+
+    outlined('M37 249C34 235 39 223 47 221C55 219 59 229 57 242','none','#814355',3.3)+
+    outlined('M33 244L57 239Q60 239 62 243L70 266Q71 271 66 273L37 280Q33 280 32 275L28 251Q27 246 33 244Z',paint('bag'),'#92295a',1.65)+
+    path('M54 241L60 240L68 266L65 271L61 269Z','#c7216e')+
+    outlined('M29 250Q29 245 34 244L55 240L60 249Q51 259 36 259Q32 258 29 250Z','#ff63a3','#b93272',1.05)+
+    outlined('M43 253L49 252L50 257L44 258Z','#ffd985','#997354',.85)+
+    stroke('M32 263L35 273L57 268','#ff9fc6',1.15)+'</g>':'';
+  const book='<g class="ch-prop ch-book" data-topic="learn" transform="translate(101 141) rotate(-8)">'+
+    outlined('M0 1Q7-1 13 3Q19-1 27 1L28 20Q20 19 14 23Q8 20 0 20Z','#4ab0b9','#265c76',1)+
+    path('M2-2Q8-2 13 2L14 19Q9 16 2 17Z','#fffae5')+path('M14 2Q21-2 25-2L26 16Q20 16 14 19Z','#efe6c9')+
+    stroke('M4 3L10 5M4 7L10 8M17 5L23 3M17 9L23 7','#baab8d',.85)+'</g>';
+  const wallet='<g class="ch-prop ch-wallet" data-topic="pay" transform="translate(112 144) rotate(-8)">'+
+    outlined('M0 0L23-2Q26-2 26 2L26 17Q26 19 23 19H1Q-1 19-1 17V4Z',paint('bag'),'#833963',1.1)+
+    path('M-1 1L21-2L24 0L3 4Z','#ffd58a')+path('M19 6H28V12H19Z','#e43d7d')+el(22,9,1,1,'#ffe4a0')+'</g>';
+  const frontLock='';
+  return '<g class="ch ch-'+mode+'" stroke-linecap="round" stroke-linejoin="round">'+palettes+
+   '<g class="ch-pose">'+trousers+'<g class="ch-breath">'+
+   '<g class="ch-backhair">'+(!office&&!target?backHair:'')+'</g>'+
+   neck+shirt+jacket+'<g transform="translate(64 157) rotate(-5)"><rect width="24" height="10" rx="2" fill="#005bff" stroke="#fff" stroke-width=".7"/><text x="12" y="7.2" text-anchor="middle" font-family="Arial" font-size="5.8" font-weight="900" fill="white">OZON</text></g>'+(purse ? leftArm.slice(0,-4)+purse+'</g>' : leftArm)+(office?officeArm:upperRight)+
+   '<g class="ch-face-layer">'+face+frontLock+'</g>'+book+wallet+'</g></g></g>';
+}
+
+function roomArt(mode, uid, improved = []) {
+  const internal = mode !== 'external';
+  const after = key => mode === 'target' || (improved instanceof Set ? improved.has(key) : improved.includes(key));
+  const tag = 'rm' + String(uid).replace(/[^a-zA-Z0-9_-]/g, '_') + '_';
+  const paint = key => 'url(#' + tag + key + ')';
+  const p = (d, fill, attrs = '') => '<path d="' + d + '" fill="' + fill + '" ' + attrs + '/>';
+  const stroke = (d, color, width = 1.2, attrs = '') => p(d, 'none', 'stroke="' + color + '" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round" ' + attrs);
+  const rect = (x,y,w,h,r,fill,attrs='') => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" '+attrs+'/>';
+  const line = (x1,y1,x2,y2,c,w=1) => stroke('M'+x1+' '+y1+'L'+x2+' '+y2,c,w);
+  const el = (cx,cy,rx,ry,c,attrs='')=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" '+attrs+'/>';
+  const label = (x,y,s,size,color,weight=700,attrs='') => '<text x="'+x+'" y="'+y+'" fill="'+color+'" font-family="Arial, Helvetica, sans-serif" font-size="'+size+'" font-weight="'+weight+'" '+attrs+'>'+s+'</text>';
+  const at = (transform, content, cls='') => '<g transform="'+transform+'" class="'+cls+'">'+content+'</g>';
+  const prop = (key, title, art) => '<g class="rm-prop rm-'+key+'" data-topic="'+key+'" aria-label="'+title+'"><title>'+title+'</title><g class="rm-hover">'+art+'</g></g>';
+  const grad = (name,a,b,vertical=false)=>'<linearGradient id="'+tag+name+'" x2="'+(vertical?'0%':'92%')+'" y2="'+(vertical?'100%':'35%')+'"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>';
+  const ink = internal ? '#393962' : '#203e74';
+  const mid = internal ? '#8a8cae' : '#91b1d0';
+  const wall = internal ? '#e6e9fa' : '#d8edff';
+  const floor = internal ? '#d2ccdf' : '#c7def2';
+  const definitions = '<defs>'+[
+    grad('wall',wall,internal?'#bec9e8':'#8fcaff'),
+    grad('side',internal?'#aab8e0':'#8fc6ff',internal?'#7284c5':'#3e8af1'),
+    grad('floor',internal?'#e1e6f5':'#e8f4ff',floor,true),
+    grad('deep',internal?'#49496f':'#3054a1',internal?'#292d4e':'#143367'),
+    grad('blue','#5596ff','#2258d7'),
+    grad('glass','#f5fbff','#bdddef',true),grad('rose','#ffa1b8','#f55791'),
+    grad('pearl','#ffffff','#d8e6f4'),grad('mint','#a0e9ce','#42a892'),
+    grad('wood','#ffe3cc','#e2ae98'),
+    '<pattern id="'+tag+'dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="'+mid+'"/></pattern>',
+  ].join('')+'</defs>';
+  // The turning wall and narrow perspective lines continue the floor across both scenes.
+  const shell = rect(0,0,500,430,0,paint('wall')) +
+    p('M396 0H500V309L396 258Z',paint('side')) +
+    p('M0 259H396L500 306V430H0Z',paint('floor')) +
+    p('M0 251H396V260H0Z',internal?'#ccc7d6':'#c3d9e8') +
+    p('M396 251L500 297V306L396 260Z',mid) +
+    stroke('M0 249H396L500 295','#ffffff',2,'opacity=".68"') +
+    '<g opacity=".47">'+
+      ['M8 430L195 259','M127 430L243 259','M267 430L295 259','M406 430L345 259','M500 372L374 259','M0 293L397 293L500 339','M0 344L393 344L500 389','M0 406L393 406L453 430'].map(d=>stroke(d,mid,.85)).join('')+'</g>'+
+    p('M0 0H396L500 0V6L396 4H0Z','#ffffff','opacity=".6"')+
+    // Clerestory glazing catches the light high behind the avatar.
+    at('translate(148 19)',rect(0,0,225,65,6,mid,'opacity=".38"')+rect(1,1,222,60,5,paint('glass'))+
+      p('M5 53l24-14 8 4 14-9 12 4 7-5 12 6 16-9 12 5 18-12 18 9 23-8 12 10 16-8 26 10v12H5z',internal?'#c6cce2':'#c2daee')+
+      p('M46 1h16L29 62H13zM186 1h8l-33 61h-8z','#fff','opacity=".48"')+
+      [74,148].map(x=>rect(x,1,3,61,1,'#e1eaf2')).join('')+
+      rect(0,59,224,4,1,'#f8faff'))+
+    at('translate(319 110)',rect(0,0,57,51,2,paint('dots'),'opacity=".45"'))+
+    // The matte oval pad grounds the character on the floor.
+    el(246,375,117,21,internal?'#9292b3':'#94b6d2','opacity=".22"')+
+    el(246,371,117,20,internal?'#e8e4ef':'#e5f0ff')+
+    el(246,370,108,16,'none','stroke="'+(internal?'#c6c2d9':'#bfd5ec')+'" stroke-width="1"');
+  function portal() {
+    const skyline = p('M31 214v-65l12-6 10 3V99l13-6 11 4v53l12-5 13 4v-51l15 5v112z','#8bb7df')+
+      ['M56 104v42','M61 102v46','M66 103v43','M106 113v38'].map(d=>stroke(d,'#d7efff',1.2)).join('');
+    return prop('learn','Ozon Camp · начало карьеры',
+      p('M10 247V94c0-34 25-63 56-63s57 24 57 59v154z','#a7c7df')+
+      p('M16 246V92c0-32 22-56 49-56s49 23 49 55v154z',paint('pearl'))+
+      p('M26 246V94c0-25 16-45 39-45s39 18 39 44v151z',paint('glass'))+
+      skyline+
+      p('M22 248l67-2 17 7-82 5z','#99b9d1')+
+      p('M27 81l38 10v153l-38 2z','#4982d3')+
+      p('M29 81l34 11v146l-34 4z',paint('blue'))+
+      p('M31 86l28 8v101l-28 1z','#77b0f2')+
+      p('M33 87l23 7-22 60z','#add6f9','opacity=".7"')+
+      line(56,167,56,180,'#fff',2.4)+
+      at('translate(19 22) rotate(-3 49 8)',rect(2,3,96,23,10,'#b4cbe0')+rect(0,0,96,23,10,'#28499e')+
+        label(48,15.8,'Ozon Camp',12,'#fff',700,'text-anchor="middle"'))+
+      p('M14 247h93l12 5-102 5-9-3z','#f8fbff')+p('M8 254l9 3 102-5v4l-102 6-9-4z','#b7cfe6')
+    );
+  }
+  function calendar(ordered) {
+    const tasks = ordered ? [[7,8,2],[8,25,1],[9,39,2],[10,56,1]] : [[7,6,3],[8,12,2],[9,30,3],[10,36,2],[11,8,2],[12,39,3]];
+    return prop('time','Календарь · график и нагрузка',
+      at('translate(14 48) rotate(-1 55 65)',
+        rect(3,5,107,116,8,'#b6b1c6')+rect(0,0,107,116,7,'#fcfbff')+
+        rect(0,0,107,24,7,paint('deep'))+rect(0,18,107,7,0,ink)+
+        label(9,16,ordered?'ПЛАН СМЕН':'КАЛЕНДАРЬ',9,'#fff',800,'letter-spacing="1"')+
+        Array.from({length:5},(_,i)=>at('translate('+(10+i*20)+' 35)',label(0,0,['П','В','С','Ч','П'][i],7,ink)+line(0,6,0,67,'#dedbe6',.8))).join('')+
+        Array.from({length:5},(_,i)=>line(7,44+i*13,99,44+i*13,'#e3dfeb',1)).join('')+
+        tasks.map(([day,offset,len],i)=>rect(9+offset,44+i*9,len*10,5,2,ordered?['#719dba','#78bdb2'][i%2]:['#eca1b4','#ab9dcc','#8fabd8'][i%3])).join('')+
+        (ordered?'':at('translate(77 91) rotate(7)',rect(1,2,34,26,2,'#b8abc4')+rect(0,0,34,25,2,'#ffe9b8')+stroke('M7 8h19M7 12h15M7 16h10','#ab845f',1.3),'rm-notice'))
+      )
+    );
+  }
+  function makeClock() {
+    const ticks = Array.from({length:12},(_,i)=>'<path d="M0 -16v'+(i%3===0?4:2)+'" fill="none" stroke="'+ink+'" stroke-width="'+(i%3===0?1.5:1)+'" transform="rotate('+i*30+')"/>').join('');
+    return prop('time','Часы · время и нагрузка',at('translate(362 105)',
+      el(2.5,3,21,20,mid,'opacity=".55"')+el(0,0,21,20,ink)+el(0,0,18.6,17.8,'#fffaf5')+ticks+
+      '<g class="rm-hand">'+stroke('M0 0v-10',ink,2)+'</g>'+stroke('M0 0l8 3','#ed5b91',2)+el(0,0,2,2,ink)
+    ));
+  }
+  function colleague() {
+    const skin = '#be8064';
+    const person = p('M5 81l2-12c2-9 9-14 20-16h10c9 3 16 6 19 16l3 13Z',internal?'#5985aa':'#72acbd')+
+      p('M24 50c2 5 1 7-1 9l8 10 9-12-5-7Z',skin)+
+      p('M22 54l8 8-4 5-7-10zM37 54l-7 8 4 5 7-9z','#e2edf0')+
+      p('M15 30c-1-12 6-21 17-21s18 6 18 17l-3 15-3 5-27-1z','#48405a')+
+      p('M19 30c2-7 6-8 11-9 4 5 10 7 15 7l1 7c1-3 6-3 5 2-1 4-4 5-6 5-1 8-5 14-12 15-7-1-12-7-14-14-3 1-7-3-7-7 0-3 3-4 6-1z',skin)+
+      p('M16 29c1-12 8-19 18-18 9 0 15 7 15 17-7 0-14-3-18-8-3 5-8 7-15 9z','#41394c')+
+      stroke('M23 32q3-2 6 0m7 0q3-2 6 1','#57404a',1.5)+
+      el(26,35,1.35,1.8,'#353441')+el(38,35,1.35,1.8,'#353441')+
+      stroke('M32 36l-1 5 2 1m-6 3q5 5 10-1','#79534d',1.1)+
+      (after('adapt')?at('translate(39 63) rotate(6)',rect(0,0,12,15,2,'#fff')+rect(2,2,8,4,1,'#75aeaf')+line(2,10,9,10,'#65758b',1)):'');
+    return prop('team',after('adapt')?'Наставник · поддержка в первый месяц':'Коллега · поддержка команды',
+      at('translate(412 128)',p('M0 7l60-5 5 3v84l-60 5-5-3z',mid)+
+        rect(0,1,62,88,7,paint('pearl'))+rect(4,5,54,76,5,internal?'#d9e1eb':'#d4e8e9')+
+        at('translate(5 11) scale(.84)',person,'rm-person')+
+        p('M2 80h59v6c0 3-3 5-5 5H8c-4 0-6-3-6-6z','#fff')+
+        label(31,87,after('adapt')?'Наставник':'Команда',7.4,ink,700,'text-anchor="middle"')+
+        el(52,12,3,3,'#66bda2')+
+        at('translate(44 41) rotate(-5)',rect(0,0,23,15,4,'#fff')+p('M3 13l1 5 6-5Z','#fff')+stroke('M6 6h11M6 9h7',mid,1.3),'rm-hi')
+      )
+    );
+  }
+  function plant(x,y,s) {
+    const leaves = [
+      ['M1-9C-14-15-23-29-20-42-9-36-1-23 1-9z','#6daba8'],
+      ['M1-16c-7-23-4-41 3-53 7 18 7 33-3 53z','#499e98'],
+      ['M0-12c7-21 13-27 26-31-2 13-12 26-26 31z','#5bad9f'],
+      ['M1-6c8-12 19-14 28-15-6 9-16 14-28 15z','#438f8d'],
+      ['M1-4c-15-6-26-17-31-27 14 2 27 12 31 27z','#86c5ac']
+    ];
+    return at('translate('+x+' '+y+') scale('+s+')',
+      el(2,17,20,4,mid,'opacity=".35"')+
+      leaves.map(([d,c])=>p(d,c)).join('')+stroke('M1 1l2-55M1 0l15-30M-1 0l-14-33','#497f80',1.2)+
+      p('M-16-3h32l-4 20c-5 4-19 4-23 0z',paint('pearl'))+
+      p('M7-3h9l-4 20-5 2z','#b4c5d6')+el(0,-3,16,3,'#e6f0f3')+
+      line(-11,1,-9,12,'#fff',1.5));
+  }
+  function stairs() {
+    const blocks=[];
+    for (let i=0;i<4;i++) {
+      const x=358+i*25, y=305-i*15;
+      blocks.push(p('M'+x+' '+y+'l22-9 26 6-23 10z',internal?'#e5dfef':'#dfedff')+
+        p('M'+x+' '+y+'l25 7v'+(21+i*15)+'l-25-6z',internal?'#a9a9c5':'#88b3ed')+
+        p('M'+(x+25)+' '+(y+7)+'l23-10v'+(21+i*15)+'l-23 10z',internal?'#8892b2':'#7197d5')+
+        stroke('M'+(x+1)+' '+(y+1)+'l24 6 22-9','#fff',1,'opacity=".85"'));
+    }
+    const sign = internal && !after('career') ? 'Критерии ?' : after('career') ? 'Критерии ✓' : 'Карьера';
+    return prop('career','Карьерная лестница · условия перехода',el(425,326,68,9,mid,'opacity=".23"')+
+      blocks.join('')+
+      stroke('M455 254v-26',ink,2)+at('translate(428 216) rotate(-4 25 6)',
+      rect(1,2,57,17,5,mid)+rect(0,0,57,17,5,internal&&!after('career')?'#5e5d7e':'#435fb6')+
+      label(28.5,11.8,sign,8.5,'white',700,'text-anchor="middle"'))+
+      (after('career')?stroke('M364 306l4 4 8-6m14-9 4 4 8-6m14-9 4 4 8-6','#217d72',2):''));
+  }
+  function bookStack() {
+    let books = '';
+    for (const [x,y,w,c] of [[0,0,40,'#648ca6'],[2,-6,39,'#e6ae9e'],[-1,-12,39,'#557cc7']]){
+      books += at('translate('+x+' '+y+')',p('M0 0l28 3 12-4-28-3z',c)+
+        p('M0 0l28 3v5L0 5z',c)+p('M28 3l12-4v5l-12 4z','#fff3dc')+
+        stroke('M4 3l8 1','#e7e6ea',1.1));
+    }
+    return prop('learn','Книги · обучение и развитие',at('translate(13 284)',books,'rm-books'));
+  }
+  function laptop() {
+    const display = after('process') ? 'ЗАЯВКИ' : internal ? 'KPI' : 'ВАКАНСИИ';
+    return prop('process','Ноутбук · '+(internal?'процессы и KPI':'информация в вакансиях'),
+      at('translate(60 243) rotate(3 23 22)',
+        p('M0 1q-1-4 3-5l44 1q3 0 4 3l3 32-50 1z',ink)+
+        p('M3-1h43l4 29-44 1z','#edf2ff')+p('M3-1h43l1 6H4z',paint('deep'))+
+        label(8,11,display,5.2,ink,800,'letter-spacing=".5"')+
+        (internal&&!after('process')?[10,18,27,36].map((x,i)=>rect(x,24-i*2.7,5,3+i*2.7,1,['#7693ba','#699dba','#9d8bbd','#d896b2'][i])).join(''):
+          [0,1,2].map(n=>at('translate(0 '+(n*5)+')',rect(9,15,2.4,2.4,1,'#7faaa9')+rect(14,15,27-n*4,2,1,'#b2bfd7'))).join(''))+
+        p('M4 33l49-1 14 5-50 4L2 36z','#7b8eac')+p('M4 32l49-1 14 5-50 3z',paint('pearl'))+
+        stroke('M13 33l35-.5 7 2-36 1z',mid,.9)
+    ));
+  }
+  function wallet() {
+    const money = at('translate(0 0)', p('M1 1l25-5 7 3v17L8 21l-7-3z',internal?'#866577':'#c04175')+
+      p('M1 1l7 3 25-5-7-3z','#ffb9bc')+p('M8 4l25-5v17L8 21z',paint('rose'))+
+      p('M24 7l11-2v7l-11 2q-4-2 0-7z','#ffb1b8')+el(27,10,1.4,1.5,'#863e6d')+
+      stroke('M11 7l17-4M11 17l17-3','#f69eba',.7),
+      'rm-wallet');
+    const card = (x,y,s,txt) => at('translate('+x+' '+y+') rotate('+s+')',rect(0,0,29,14,2,'#fff5d4')+
+       line(3,3,25,3,'#d3b479',.8)+label(14,9.7,txt,4.7,'#715676',800,'text-anchor="middle"'),'rm-cash');
+    return prop('pay','Кошелёк · оклад и премия',at('translate(115 280)',
+      el(16,18,21,4,mid,'opacity=".29"')+
+      (internal?card(0,-5,-11,'ОКЛАД')+card(8,-7,4,after('pay')?'ПРЕМИЯ':'ПРЕМИЯ ?'):
+        at('translate(12 -1)',el(2,1,6,7,'#c28745')+el(0,0,6,7,'#f6c76b')+el(0,0,4.5,5,'none','stroke="#ffedac" stroke-width="1"')+stroke('M0-3v6','#c58d50',1),'rm-cash'))+
+      money));
+  }
+  function desk() {
+    const top = internal?'#d3c7c9':'#d6ecf5';
+    return el(72,326,82,9,mid,'opacity=".23"')+
+      p('M6 280l9 1v47l-4 3-5-3z',ink)+p('M112 275l7-1v40l-4 2-3-2z',ink)+
+      p('M139 286l6-3v39l-3 2-4-1z',mid)+
+      p('M-8 275l36-13 128 15-33 15z',paint('pearl'))+p('M-8 275l131 17v6l-131-16z',top)+
+      p('M123 292l33-15v5l-33 16z',mid)+stroke('M-7 275l130 16 32-14','#fafdff',1.4);
+  }
+  function files() {
+    const digital=after('process');
+    return prop('process','Заявки и согласования',at('translate(359 337) rotate(-4 28 10)',
+      el(27,22,32,5,mid,'opacity=".28"')+
+      (digital ? rect(0,-8,48,32,4,ink)+rect(3,-5,42,25,2,paint('glass'))+
+        label(8,4,'Заявка',7,ink)+stroke('M7 10h17m-17 4h12','#96acbf',1)+stroke('M31 10l4 4 7-9','#4f9e89',2) :
+        ['#afafc1','#e0d9e0','#8c9bbb'].map((c,i)=>at('translate('+(i%2*4)+' '+(13-i*5)+')',
+          p('M0 0l33-4 20 7-34 6z',c)+p('M0 0l19 9 34-6v4l-34 6-19-9z',paint('pearl'))+
+          stroke('M4 1l15 6 30-5','#b4bfd2',.8))).join('')+
+        p('M2 3l28-4 18 6-30 6z','#fff8ee')+stroke('M12 3l15-2m-11 4 17-2m-13 4 13-2',mid,.8)),
+      'rm-doc')
+    );
+  }
+  function parcel(x,y,s,blue) {
+    const f=blue?'#005bff':'#e4b692',r=blue?'#153ca7':'#bb8d71',t=blue?'#7594e2':'#f6d5aa';
+    return at('translate('+x+' '+y+') scale('+s+')',
+      p('M0 0l21-8 35 6-21 9z',t)+p('M0 0l35 7v22L0 21z',f)+p('M35 7l21-9v22l-21 9z',r)+
+      p('M13-5l6-2 34 6-5 2z',blue?'#ffc0ce':'#6e91c7')+
+      label(6,14,'OZON',7,blue?'#fff':'#3e5a89',900,'transform="rotate(10 6 14)"')+
+      stroke('M4 17l8 1',blue?'#b6ceff':'#b38671',1));
+  }
+  const packages = prop('process','Коробки · организация процессов',
+    at('translate(2 342)',el(49,26,46,6,mid,'opacity=".2"')+parcel(6,2,1.14,false)+parcel(15,-17,.84,true)));
+  const training = after('adapt') ? prop('learn','База знаний · адаптация',
+      at('translate(328 176)',rect(0,0,57,40,4,'#fcfafb')+rect(4,5,49,6,1,'#83b4ae')+
+      label(28.5,22,'База знаний',7.8,ink,700,'text-anchor="middle"')+
+      label(28.5,31,'План на месяц',5.5,ink,600,'text-anchor="middle"'))):
+      prop('learn','Учебные материалы и сертификаты',
+      at('translate(330 175) rotate(2 24 15)',rect(2,2,45,38,2,mid)+rect(0,0,45,38,1,'#f6faf8')+
+        rect(4,4,37,30,0,'none','stroke="#aeb6c4" stroke-width=".8"')+label(22,14,'Сертификат',6.3,ink,700,'text-anchor="middle"')+
+        stroke('M12 18h20m-16 4h12','#a2b3c2',.9)+el(29,27,3,3,'#dcb889')+p('M28 28l-1 6 3-2 2 1-1-6','#dfa7a7')));
+  return '<g class="rm-scene '+(internal?'rm-internal':'rm-external')+'">'+definitions+shell+
+    (internal?calendar(after('time')):portal())+at('translate(179 90)',rect(0,0,138,20,5,internal?'#273b86':'#005bff')+label(69,13.4,internal?'OZON / TEAM':'OZON / CAMPUS',9,'#fff',900,'text-anchor="middle" letter-spacing="1.5"'))+makeClock()+training+colleague()+
+    plant(internal?24:133,internal?231:242,internal?.82:.61)+
+    (internal?at('translate(8 198)',rect(0,0,45,22,4,paint('pearl'))+label(22.5,14,'OZON',9,'#6382ba',900,'text-anchor="middle"')):'')+
+    stairs()+desk()+bookStack()+laptop()+wallet()+(internal?files():packages)+
+    // A compact task cue appears only during a matching action.
+    at('translate(70 199)',rect(0,0,58,21,7,'#fff')+p('M13 19l1 6 7-6z','#fff')+
+      label(29,13.8,'Встреча',8.5,ink,700,'text-anchor="middle"'),'rm-cue rm-time-cue')+
+    at('translate(353 237)',rect(0,0,53,18,7,'#fff')+label(26.5,12,'Навыки',8.3,ink,700,'text-anchor="middle"'),'rm-cue rm-career-cue')+
+    at('translate(14 306)',rect(0,0,61,18,7,'#fff')+label(30.5,12,'Материалы',8,ink,700,'text-anchor="middle"'),'rm-cue rm-learn-cue')+
+    '</g>';
+}
+function roomFront() { return ''; }
+
+const drawings={
+ pay:'<path fill="#ffc76d" d="M5 10 20 7l1 14-16 2z"/><path fill="#ff75af" d="M3 11q0-2 3-2h15v14H5q-2 0-2-2z"/><path fill="#ffd7e8" d="M15 14h8v6h-8z"/><circle cx="18" cy="17" r=".7"/>',
+ career:'<path fill="#a5baff" d="M2 23v-6h6v-5h6V7h8v16z"/><path fill="none" d="m3 11 8-8m-5 0h5v5"/><path d="M8 17h3m3-5h3"/>',
+ time:'<path fill="#bdcfff" d="m9 2 7 0 1 5H8zm-1 18h9l-1 5H9z"/><circle cx="12.5" cy="13" r="8" fill="#fff"/><path d="M12 8v5l4 2" fill="none"/>',
+ learn:'<path fill="#a4bdff" d="M2 5q6-2 11 2 5-4 11-2v15q-6-2-11 2-6-4-11-2z"/><path d="M13 7v15M5 9l4 1m7-1 4-1" fill="none"/>',
+ team:'<path fill="#fed2e1" d="M2 10q0-5 6-5t6 5q0 5-7 5l-4 3v-4z"/><path fill="#aac5ff" d="M10 15q0-5 7-5t6 5l-1 4 1 4-5-3q-8 1-8-5z"/><path d="M14 15h4"/>',
+ process:'<path fill="#ecefff" d="m6 3 12 1 2 17-15-2z"/><path fill="#b9ccff" d="m9 7 13-1 1 17-14 1z"/><path d="m12 11 7-.5m-7 4 6-.5m-6 4 4-.3"/>',
+ adapt:'<path fill="#f3c7db" d="M3 6h20v15H3z"/><circle cx="9" cy="12" r="2" fill="#fff"/><path d="M6 17q2-5 6 0m3-5h5m-5 4h3"/>',
+ face:'<path fill="#ffd8b6" d="M5 10q0-8 8-8t8 9q0 11-9 12Q4 21 5 10z"/><path d="M8 11h2m5 0h2m-8 5q4 4 8-1" fill="none"/>'
+};
+function ic(k,s=24){
+ const paths={play:'<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',screen:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/>',full:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 10v7m0-11v1"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',back:'<path d="m15 5-7 7 7 7"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21q0-12 8-9 8-3 8 9"/>',compare:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M12 5v14"/>',tune:'<path d="M3 6h18M3 12h18M3 18h18"/><path d="M7 3v6m10 0v6m-8 0v6" stroke-width="4"/>',check:'<path d="m4 12 5 5L20 6"/>',talk:'<path d="M3 4h18v13H9l-5 4v-4H3z"/><path d="M7 9h10m-10 4h6"/>',book:'<path d="M3 4q6-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2zm9 2v15"/>',again:'<path d="M4 10a8 8 0 1 1 1 8M3 4v7h7"/>',volume:'<path d="M5 10h3l5-4v12l-5-4H5zm11-2q4 4 0 8"/>',next:'<path d="m8 5 7 7-7 7"/>'};
+ return '<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 '+(drawings[k]?'26 26':'24 24')+'" fill="none" stroke="'+(drawings[k]?'#21385d':'currentColor')+'" stroke-width="'+(drawings[k]?1.45:1.75)+'" stroke-linecap="round" stroke-linejoin="round">'+(drawings[k]||paths[k]||'')+'</svg>'
+}
+function parcel(x,y,s,blue=false){
+ const a=blue?'#4884ff':'#e9b888',b=blue?'#2159d3':'#c59167',c=blue?'#84b0ff':'#f6d5aa',t=blue?'#ff8fc1':'#005bff';
+ return `<g transform="translate(${x} ${y}) scale(${s})" stroke="#29365d" stroke-width="1.55" stroke-linejoin="round"><path fill="${a}" d="M0 9 44 0l38 13-44 12z"/><path fill="${c}" d="M0 9 38 25v36L0 43z"/><path fill="${b}" d="m38 25 44-12v35L38 61z"/><path stroke="none" fill="${t}" d="m19 5 7-1 40 14-8 2zM58 20l8-2v10l-8 2z"/><text transform="matrix(.92 .39 0 1 5 32)" font-size="10" font-style="italic" font-weight="950" stroke="none" fill="${blue?'white':'#1653bc'}">OZON</text></g>`
+}
+function star(x,y,scale,rot=0){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${scale})"><path d="m0-16 5 10 12 2-8 9 1 12-10-6-11 5 2-12-8-9 12-1z" fill="#fd6fae" stroke="#9c376b" stroke-width="1.5"/><path d="m0-16 5 10-5 6z" fill="#ffe2f0"/></g>`}
+function booth(mode,id,mini=false){
+ const blue=mode==='internal',w=mini?300:540;
+ return `<svg class="booth-art" viewBox="${mini?'110 -4 305 463':'0 0 540 485'}" aria-label="Игровая героиня в полный рост" role="img">
+ <defs><pattern id="${id}-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#728aba" opacity=".23"/></pattern><linearGradient id="${id}-pl" x2="0" y2="1"><stop stop-color="#b6ceff"/><stop offset="1" stop-color="#809fe6"/></linearGradient></defs>
+ <rect x="-20" y="-25" width="590" height="550" fill="${blue?'#c9d6ff':'#9ed0ff'}"/><rect width="540" height="485" fill="url(#${id}-dots)"/>
+ <g fill="none" stroke="${blue?'#a7b8f1':'#65a4ff'}" stroke-width="22" transform="rotate(-25 270 215)"><ellipse cx="273" cy="209" rx="215" ry="127"/><ellipse cx="273" cy="209" rx="175" ry="90" stroke-width="2"/></g>
+ <path d="M-20 394Q235 335 560 390v110H-20" fill="${blue?'#d8d8ed':'#ccdef8'}"/>
+ <ellipse cx="278" cy="419" rx="178" ry="28" fill="#798eb7" opacity=".25"/><path d="M105 387a171 36 0 0 1 342 0v13a171 36 0 0 1-342 0z" fill="#92ade5" stroke="#617fb5" stroke-width="1.8"/><ellipse cx="276" cy="387" rx="171" ry="36" fill="#edf4ff" stroke="#7c97c8" stroke-width="1.8"/><ellipse cx="276" cy="387" rx="158" ry="28" fill="none" stroke="#c1d3f0"/><path d="M157 416q28 10 57 11" fill="none" stroke="white" stroke-width="3"/>
+ ${mini?'':parcel(19,307,1.08)+parcel(35,270,.78,true)+parcel(431,329,.9)+star(420,109,.9,12)+star(108,186,.66,-13)+star(443,170,.4,32)}
+ <ellipse cx="276" cy="386" rx="55" ry="9" fill="#7389b1" opacity=".3"/>
+ <g transform="translate(178 4) scale(.99)" class="booth-pose">${character(mode,id+'-c')}</g></svg>`
+}
+
+const topics = {
+ face:{name:'Первое впечатление',ext:'35% опрошенных считают Ozon привлекательным работодателем, 50% относятся нейтрально. Подходящую вакансию готовы рассмотреть 65%.',int:'Оба участника интервью в целом довольны работой. Три письменных ответа раскрывают отдельные темы без общей оценки удовлетворённости.',status:'Ожидания подтверждаются частично',take:'Первое впечатление оставляет место для вопросов. Что именно кандидат узнает до оффера?',model:'EVP — ценностное предложение работодателя. Его убедительность зависит от того, узнаёт ли сотрудник обещанные условия в повседневной работе.',src:'Отчёт, § 1.3.3 и 2.2. Презентация, слайды 6 и 10.'},
+ pay:{name:'Оплата',ext:'Зарплата важна для 53 из 70 кандидатов. Из этих 53 человек 39 поставили оплате в Ozon 4–5 баллов. В 15 из 20 вакансий второго среза видна только одна граница дохода.',int:'В 22 отзывах хвалят оплату и льготы, в 9 — критикуют. Участнику Р4 трудно понять, какая премия соответствует достигнутому результату.',status:'Ожидания подтверждаются частично',take:'Привлекательная сумма ещё не объясняет, сколько человек получит гарантированно.',model:'Модель совокупного вознаграждения помогает отдельно оценить оклад, премию и льготы. По Вруму мотивация зависит в том числе от понятной связи между результатом и вознаграждением.',src:'Отчёт, § 1.3.4, таблицы 6 и 8. Презентация, слайды 4, 7 и 13.'},
+ career:{name:'Карьера',ext:'Рост важен для 35 из 70 кандидатов. Только 14 из этих 35 человек оценили перспективы роста в Ozon на 4–5 баллов.',int:'В 6 отзывах карьеру и оценку хвалят, в 9 — критикуют. Одному участнику интервью отказали в переводе без объяснения причины.',status:'Есть область для улучшения',take:'Чтобы увидеть путь до следующей роли, сотруднику нужны критерии перехода и обратная связь.',model:'В двухфакторной теории Герцберга профессиональный рост относится к мотиваторам. Доступ к курсам сам по себе ещё не делает требования к следующей роли понятными.',src:'Отчёт, § 1.3.4, 2.3 и таблица 8. Презентация, слайды 8, 11 и 13.'},
+ time:{name:'График',ext:'Гибкость важна для 35 из 70 кандидатов. Из этих 35 человек 25 высоко оценили гибкость Ozon.',int:'Сотрудники ценят удалённую работу и гибкий график. При этом в 14 изученных отзывах встречается критика нагрузки.',status:'Ожидания подтверждаются частично',take:'Гибкий формат помогает выбирать место и время работы. Объём задач в конкретной команде стоит обсудить отдельно.',model:'В EVP условия работы включают и формат, и реальную нагрузку. Внешнее обещание гибкости можно проверить, уточнив график смен и сезонные пики.',src:'Отчёт, § 1.3.4 и таблицы 6, 8. Презентация, слайды 8, 11 и 13.'},
+ learn:{name:'Развитие',ext:'Обучение важно для 28 из 70 кандидатов. Один из путей входа — Ozon Camp. В 2025 году 62% стажёров программы перешли в штат.',int:'В 27 отзывах хвалят обучение и развитие, в одном — критикуют. Участник интервью получил доступ к курсам.',status:'Сильная сторона подтверждается',take:'Доступное обучение — обещание, которое сотрудники узнают в собственном опыте.',model:'По Герцбергу развитие и профессиональные достижения могут поддерживать мотивацию. Курсы дают возможность приобрести навыки, а перевод на следующую должность требует отдельного решения.',src:'Отчёт, § 1.3, 2.3 и таблица 6. Презентация, слайды 5, 7 и 11.'},
+ team:{name:'Коллектив',ext:'35% опрошенных высоко оценили корпоративную культуру и коллектив Ozon. До выхода на работу будущую команду трудно узнать близко.',int:'Коллег хвалят в 22 отзывах. Критических оценок коллектива в изученной выборке нет. На удалённой работе одному стажёру было трудно познакомиться с командой.',status:'Сильная сторона подтверждается',take:'Помощь коллег заметна изнутри. Знакомство с командой ещё до выхода поможет кандидату увидеть эту сторону работы.',model:'В модели адаптации 4С рабочие связи (Connection) дополняют освоение правил, понимание задач и знакомство с культурой. Наставник помогает новичку найти тех, к кому можно обратиться.',src:'Отчёт, § 2.2–2.4 и таблица 6. Презентация, слайды 8, 10 и 11.'},
+ process:{name:'Процессы',ext:'Ozon выглядит как современная технологическая компания. При этом 21 из 70 кандидатов отметил нехватку информации об условиях работы как возможный барьер для отклика.',int:'В 19 отзывах критикуют коммуникации и организацию процессов. Среди трудностей — долгие согласования, повторные задачи и взаимодействие подразделений.',status:'Есть область для улучшения',take:'Даже в технологической компании путь обычной хозяйственной заявки может оказаться долгим.',model:'В модели Д. Ульриха HR-бизнес-партнёр связывает кадровые решения с задачами подразделения. Вместе с руководителем он может выявить, где команда теряет время на согласованиях.',src:'Отчёт, § 1.3.4, 2.3–2.4 и таблица 6. Презентация, слайды 9, 11 и 15.'}
+};
+const skills = {
+ pay:['Прозрачная оплата','Разделить оклад и премию. На примере одного периода разобрать с командой, как результат влияет на выплату.','Доля сотрудников, которые могут объяснить правила премирования. В вакансии — доля читателей, верно назвавших гарантированную сумму.','Оклад и премия подписаны отдельно.'],
+ career:['Понятный карьерный рост','Описать требования к следующей роли. При отказе в переводе объяснить причину и назначить новую встречу.','Доля заявок на перевод, по которым сотрудник получил обратную связь.','На ступенях появились критерии перехода.'],
+ time:['Предсказуемая нагрузка','Описать сезонную нагрузку, график и правила обмена сменами до отклика. Обсудить расписание с командой.','Доля читателей вакансии, правильно понявших порядок смен.','Встречи и задачи упорядочены в календаре.'],
+ process:['Эффективные согласования','Перевести хозяйственные заявки в электронный вид, закрепить ответственных и сроки.','Среднее время обработки и доля повторных заявок до и после пилота.','Бумажную цепочку заменила электронная заявка.'],
+ adapt:['Качественная адаптация','Назначить наставника, открыть базу знаний и через месяц обсудить с новичком первые результаты.','Удовлетворённость адаптацией и знание доступных льгот по анкете через месяц.','У новичка появились наставник, база знаний и план первого месяца.']
+};
+const questions = [
+ ['Как рассчитывается моя зарплата?','pay','Во многих вакансиях видна только одна граница суммы. До оффера стоит уточнить оклад и условия премии.','Оплату и льготы часто хвалят. Но не каждому сотруднику понятно, как результат влияет на премию.'],
+ ['Как получить повышение?','career','Перспективы роста высоко оценили 14 из 35 участников, для которых важна карьера.','В выборке есть примеры роста. Одному участнику отказали в переводе и не объяснили, что нужно улучшить.'],
+ ['Можно ли работать удалённо?','time','В первом срезе удалённая работа указана в 11 из 20 вакансий, во втором — в 1 из 20. Всё зависит от роли.','Один участник ценит удалённую работу. Другому было трудно познакомиться с коллегами на расстоянии.'],
+ ['Будет ли у меня время на личную жизнь?','time','21 из 70 участников назвал риск перегрузки возможным препятствием для отклика.','Гибкий график ценят, но в 14 отзывах критикуют нагрузку. Имеет смысл спросить о сезонных пиках в конкретной команде.'],
+ ['Смогу ли я развиваться?','learn','Есть программы развития и Ozon Camp. В 2025 году 62% стажёров программы перешли в штат.','Обучение хвалят в 27 отзывах. Доступ к курсам подтверждается и в интервью.'],
+ ['Какие отношения в коллективе?','team','Культуру и коллектив высоко оценили 35% опрошенных.','В 22 отзывах отмечена помощь коллег. В этой выборке нет критических оценок коллектива.']
+];
+
+// Short, topic-specific performances use the same local coordinates as the room.
+function scenePerformance(mode,act){
+ const inside=mode!=='external';
+ const note=(x,y,text,cls='')=>`<g transform="translate(${x} ${y})"><g class="action-note ${cls}"><rect x="-45" y="-10" width="90" height="21" rx="8" fill="#fff" stroke="#9eacd2"/><text text-anchor="middle" y="4" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#284574">${text}</text></g></g>`;
+ const sheet='<path d="M0 0h19l5 5v25H0z" fill="#fff" stroke="#516a9f" stroke-width="1.5"/><path d="M18 0v7h6M4 13h14m-14 5h10m-10 5h13" fill="none" stroke="#84a2c9"/>';
+ const packet=`<g class="share-file">${sheet}</g>`;
+ const colleague=()=>`<g class="arriving"><g transform="translate(345 155) scale(.8)"><ellipse cx="46" cy="248" rx="33" ry="5" fill="#667699" opacity=".22"/><g stroke="#373d59" stroke-linecap="round" stroke-linejoin="round"><path d="m27 137-3 100 19 1 11-71 6 69h18l-3-99z" fill="#455378"/><path d="M24 233h18l1 11-26 1q-2-5 7-12m36-1h18q4 5 10 7l1 4H59z" fill="#eff3fc"/><path d="M38 61q-21 1-27 21L3 105l14 7 11-19-2 48q29 8 52-1l-2-50 13 27 13-7-15-39q-5-8-27-12z" fill="#68b8a6"/><path d="m43 52-3 14 12 12 10-13-3-17" fill="#ad7259"/><path d="M29 26C26 8 40-2 54 2c16-2 25 12 21 29l-4 13q-4 15-17 16-14-2-19-18-7-2-7-9-1-4 3-4" fill="#c58b6a"/><path d="M28 29c-4-10-2-21 7-25 7-8 26-9 34 1 9 2 12 12 7 25l-4-7q-14 1-25-10-6 10-16 11v9z" fill="#3c3548"/><path d="M37 29q4-3 8-1m11 1q5-3 9 0m-16 7-2 7h3m-7 4q6 5 15-1" fill="none"/><ellipse cx="41" cy="33" rx="1.5" ry="2"/><ellipse cx="60" cy="33" rx="1.5" ry="2"/><path d="m13 103-15-2-8-6-4 1 4 6q-8-3-10-1-2 6 11 11l20 2z" fill="#c58b6a"/><path d="m91 113 8-4 4 7q1 7-3 9-6 0-9-12" fill="#c58b6a"/><path d="m47 70 7 23 10-25" stroke="#e9f4f4" fill="none"/><rect x="49" y="91" width="11" height="16" rx="2" fill="#fff"/></g></g></g>`;
+ if(act==='team')return inside?colleague()+`<g transform="translate(315 226)">${packet}</g>`:note(409,200,'Знакомство');
+ if(act==='process')return inside?`<g transform="translate(110 245)"><g class="paper-route">${sheet}</g></g>`+note(418,120,'Согласование'):note(85,202,'Вакансия онлайн');
+ if(act==='learn')return note(350,150,'Курс пройден')+`<g transform="translate(325 165)"><g class="action-note">${sheet}<circle cx="18" cy="22" r="4" fill="#f2bb51"/></g></g>`;
+ if(act==='time')return inside?note(98,185,'Встреча в команде')+note(124,211,'Новая задача','late-note'):note(94,200,'Гибкий формат')+`<g transform="translate(162 183)" class="hand-laptop"><path d="M0 0h59l6 30H7z" fill="#97baf3" stroke="#33486d"/><path d="M7 30h59l9 4H2z" fill="#dde7f8" stroke="#33486d"/><circle cx="33" cy="15" r="3" fill="#fff"/></g>`;
+ if(act==='pay')return inside?note(330,167,'Оклад + премия ?'):note(333,174,'Доход в вакансии');
+ return '';
+}
+
+const main=document.getElementById('game'),modal=document.getElementById('modal'),bar=document.getElementById('demoBar');
+const state={screen:'home',cover:'external',mobile:'external',topic:null,question:null,applied:new Set(),upgrade:null,demo:-1,preview:false,detail:''};
+let findingTimer,morphTimer,startTimer,actTimer;
+const btn=(label,action,style='outline',icon='')=>`<button type="button" class="${style}" data-action="${action}">${icon?ic(icon,19):''}${label}</button>`;
+const iconButton=(label,action,icon)=>`<button type="button" class="square" title="${label}" aria-label="${label}" data-action="${action}">${ic(icon,18)}</button>`;
+function gameMark(){return '<svg class="game-mark" viewBox="0 0 34 24" fill="none" aria-hidden="true"><path d="M8 5q9-2 18 0c3 0 5 5 6 13 0 4-4 5-7 1l-2-3H11l-3 3q-6 7-6-2 1-10 6-12z" fill="#005bff"/><path d="M10 7v7m-3-3h6" stroke="white" stroke-width="1.8"/><circle cx="23" cy="11" r="1.5" fill="#fff"/><circle cx="27" cy="8" r="1.5" fill="#ff86bd"/></svg>'}
+const names={external:'Глазами кандидата',internal:'Глазами сотрудника',target:'Целевой образ'};
+const steps=['Заставка','Два взгляда','Оплата','Карьера','График и нагрузка','Обучение','Рекомендации','Прозрачная оплата','Критерии роста','График смен','Согласования','Адаптация','Целевой образ'];
+function hero(mode,id){return booth(mode,id).replace('<g transform="translate(178 4) scale(.99)" class="booth-pose">','<svg x="178" y="4" width="198" height="396" viewBox="0 0 200 400" overflow="visible" class="booth-pose">').replace('</g></svg>','</svg></svg>')}
+function home(){return `<section class="home"><div class="home-grid"><div class="cover-copy"><div class="eyebrow">${gameMark()} Игровой HR-симулятор</div><h1>А что, если <br>бы <span class="oz">Ozon</span> был <br>человеком?</h1><p class="lead">Познакомься с работодателем по обе стороны оффера.</p><div class="actions">${btn('Начать знакомство','start','solid primary','play')}${state.demo<0?btn('Демонстрация на защите','demo','outline hero-demo','screen'):''}</div></div><div class="studio" data-act="${state.cover==='external'?'wave':'thinking'}"><span class="sticker">${ic('user')} Персонаж Ozon</span>${hero(state.cover,'welcome')}<div class="switcher" aria-label="Образ героини">${['external','internal'].map(m=>`<button data-action="cover-${m}" aria-pressed="${m===state.cover}">${names[m]}</button>`).join('')}</div></div></div><div class="route" aria-label="Этапы игры">${[['compare','Два взгляда','Сравни образы работодателя'],['talk','Спроси Ozon','Задай вопрос обеим героиням'],['tune','Измени работодателя','Примени пять HR-решений']].map(([i,n,s])=>`<button class="route-item" ${state.demo>=0?'disabled':''} data-action="${({compare:'start',talk:'ask-from-home',tune:'lab'})[i]}"><span class="route-pic">${ic(i,26)}</span><div><b>${n}</b><small>${s}</small></div></button>`).join('')}</div></section>`}
+function room(mode,area='compare'){
+ const id=area+'-'+mode,changes=area==='lab'&&!state.preview?state.applied:[],isLab=area==='lab',up=state.preview?null:state.upgrade;
+ let act=isLab?(mode==='target'?'celebrating':up==='adapt'?'team':up||'idle'):state.question!==null?'talking':state.topic==='face'?'happy':state.topic||'idle';
+ const label=mode==='target'?'Целевой образ команды':names[mode];
+ return `<article class="room ${mode} "><div class="room-h">${label}<span>${isLab?'HR-МАСТЕРСКАЯ':mode==='external'?'ДО ОФФЕРА':'ПОСЛЕ ВЫХОДА'}</span></div>
+ <svg class="scene" data-focus="${isLab?'':state.topic||''}" data-act="${act}" viewBox="0 0 500 430" aria-label="${label} — интерактивная комната">${roomArt(mode,id,changes)}<g class="actorTravel"><ellipse cx="249" cy="383" rx="39" ry="7" fill="#657894" opacity=".21"/><svg x="151" y="3" width="198" height="396" viewBox="0 0 200 400" overflow="visible">${mode==='target'?'<g class="outfit-before">'+character('internal',id+'-before')+'</g><g class="outfit-after">'+character(mode,id+'-body')+'</g>':character(mode,id+'-body')}</svg></g>${roomFront(mode,id,changes)}${area==='compare'?scenePerformance(mode,act):''}</svg>
+ </article>`
+}
+const quick={
+ face:['65%','готовы рассмотреть вакансию','2 из 2','участников интервью довольны работой','Улыбка — метафора первого впечатления.'],
+ pay:['39 из 53','высоко оценили оплату среди тех, кому она важна','22 / 9','отзывов с похвалой / критикой оплаты и льгот','Кошелёк — доход и прозрачность премии.'],
+ career:['14 из 35','высоко оценили рост среди тех, кому он важен','6 / 9','отзывов с похвалой / критикой карьеры и оценки','Лестница — путь к следующей роли.'],
+ time:['25 из 35','высоко оценили гибкость среди тех, кому она важна','14 из 43','отзывов с критикой нагрузки','Обувь и часы — гибкость и рабочий ритм.'],
+ learn:['62%','стажёров Ozon Camp перешли в штат в 2025 году','27 / 1','отзывов с похвалой / критикой обучения','Книги — возможность развиваться.'],
+ team:['35%','высоко оценили культуру и коллектив','22 / 0','отзывов с похвалой / критикой коллектива','Коллеги — поддержка и рабочие связи.'],
+ process:['21 из 70','отметили нехватку информации об условиях','19 из 43','отзывов с критикой коммуникаций и процессов','Пиджак и документы — ответственность и организация работы.']};
+function info(k){
+ const t=topics[k],a=quick[k],cl=t.status.startsWith('Сильная')?'good':t.status.startsWith('Ожидания')?'partial':'';
+ return `<div class="find-head"><h2>${t.name}</h2><span class="status ${cl}">${t.status}</span></div><p class="symbol-note">${state.detail||a[4]}</p><div class="evidence quick-evidence"><div><strong>До оффера</strong><b>${a[0]}</b><span>${a[1]}</span></div><div><strong>Опыт сотрудников</strong><b>${a[2]}</b><span>${a[3]}</span></div></div><p class="take">${t.take}</p><details class="theory"><summary>Данные исследования и теория УЧР</summary><div class="evidence"><div><strong>До оффера</strong><p>${t.ext}</p></div><div><strong>После выхода</strong><p>${t.int}</p></div></div><p>${t.model}</p><p class="mini-src">${t.src}</p></details>`
+}
+function markers(mode){
+ const inside=mode==='internal';
+ const points=[['face',274,49,'Лицо'],['process',211,139,'Пиджак'],['time',259,374,'Обувь'],['pay',133,276,'Оплата'],['career',456,262,'Карьера'],['learn',343,180,'Развитие'],['team',455,112,'Коллектив'],['time',362,105,'Часы']];
+ return '<g class="hotspots">'+points.map(([k,x,y,label],i)=>`<g class="hotspot ${state.topic===k?'selected':''}" data-topic="${k}" data-marker="${label}" tabindex="0" role="button" aria-label="${label}: ${topics[k].name}" transform="translate(${x} ${y})"><title>${label} — ${topics[k].name}</title><circle class="hot-halo" r="14"/><circle class="hot-dot" r="9.5"/><path d="M-3.5 0H3.5M0-3.5V3.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></g>`).join('')+'</g>';
+}
+function tabRooms(){return `<div class="room-tabs mob-only" aria-label="Выбрать комнату">${['external','internal'].map(m=>`<button class="${state.mobile===m?'active':''}" aria-pressed="${state.mobile===m}" data-action="mobile-${m}">${names[m]}</button>`).join('')}</div>`}
+function compare(){
+ const q=state.question,free=state.demo<0;
+ return `<section class="page"><div class="topline"><div><div class="minor">Сравнение образов</div><h1>Один Ozon. Два взгляда.</h1><p class="hint">${q!==null?'Реплики — аналитическая интерпретация исследования.':free?'Выбери тему внизу или нажми на деталь в комнате.':'Одна героиня показывает ожидания кандидата и опыт сотрудников.'}</p></div>${free?`<div class="row">${btn('До → после','morph','outline','compare')}${btn('Спроси Ozon','ask','outline','talk')}${btn('Измени работодателя','lab','solid','tune')}</div>`:''}</div>
+ ${tabRooms()}<div class="rooms">${room('external')}${room('internal')}</div>
+ ${q!==null?`<div class="finding"><div class="find-head"><h2>${questions[q][0]}</h2>${btn('Другой вопрос','ask','outline','talk')}</div></div>`:''}
+ ${free?`<div class="compare-dock" aria-label="Характеристики">${Object.keys(topics).filter(k=>k!=='face').map(k=>`<button class="chip ${k===state.topic?'active':''}" data-action="topic-${k}" aria-pressed="${k===state.topic}">${ic(k,29)}${topics[k].name}</button>`).join('')}</div>`:''}
+ <section id="finding" aria-live="polite" ${state.topic&&q===null?'class="finding"':'hidden'}>${state.topic&&q===null?info(state.topic):''}</section>
+ ${free?`<div class="utility-row">${btn('Первое впечатление','topic-face','ghost','user')}${btn('На заставку','home','ghost','back')}</div>`:''}</section>`
+}
+function measure(k){return `<div class="measure" aria-live="polite"><b>${skills[k][3]}</b>${skills[k][1]}<p style="margin-top:7px"><strong>Как проверить результат.</strong> ${skills[k][2]}</p></div>`}
+function lab(){
+ const n=state.applied.size,free=state.demo<0,complete=n===5,selected=state.upgrade;
+ return `<section class="page"><div class="topline"><div><div class="minor">HR-мастерская</div><h1>А теперь попробуй изменить Ozon.</h1><p class="hint">Используй результаты исследования, чтобы сблизить ожидания кандидатов и опыт сотрудников.</p></div></div>
+ <div class="lab"><div class="${complete?'transforming':''}">${room(complete&&!state.preview?'target':'internal','lab')}<div class="lab-toggle">${btn('До улучшений','preview-before',state.preview?'solid':'outline')}${btn('После улучшений','preview-after',!state.preview?'solid':'outline')}</div></div><div class="panel"><div class="meter">${n} из 5 решений применено</div><div class="skill-progress" aria-hidden="true">${Array.from({length:5},(_,i)=>`<i class="${i<n?'done':''}"></i>`).join('')}</div><h2 style="margin-top:5px">Измени рабочую среду</h2><div class="upgrade-list">${Object.entries(skills).map(([k,v])=>`<button class="upgrade ${state.applied.has(k)?'applied':''} ${k===selected?'current':''}" data-action="upgrade-${k}" ${!free&&!state.applied.has(k)?'disabled':''} aria-pressed="${state.applied.has(k)}">${ic(k,25)}${v[0]}<span class="apply-sign">${state.applied.has(k)?ic('check',18):'+'}</span></button>`).join('')}</div>${selected?measure(selected):'<p class="hint">Выбери решение. В комнате изменится предмет, а здесь появится способ проверить эффект пилота.</p>'}
+ ${complete&&free?`<div style="margin-top:13px">${btn('Сравнить три образа','finish','solid','compare')}</div>`:''}</div></div>
+ <div class="utility-row"><p class="hint">Изменения показывают целевую концепцию команды.</p>${free?btn('К сравнению','compare','ghost','back'):''}</div></section>`
+}
+const credits='Независимое учебное исследование. Не является официальным продуктом Ozon.';
+function finalScene(){return `<section class="page"><div class="minor">Финальная трансформация</div><h1>Ozon, которому доверяют.</h1><p class="hint">Когда обещания работодателя становятся частью реального опыта сотрудников.</p><div class="trio">${Object.keys(names).map((m,i)=>`<article class="version ${m}" data-act="${i===2?'celebrating':'idle'}">${booth(m,'final-'+m,true)}<h3>${names[m]}</h3><div class="concept">${['Внешний HR-бренд','Внутренний HR-бренд','Концепция, предложенная нашей командой'][i]}</div></article>`).join('')}</div><p class="final-summary"><b>Обучение и помощь коллег уже заметны в опыте сотрудников.</b> Следующий шаг — одинаково ясно объяснять до и после оффера, как рассчитывается премия, что требуется для повышения и как распределяется нагрузка. Эффект предложенных изменений предстоит проверить.</p>${state.demo<0?`<div class="actions">${btn('Пройти ещё раз','restart','solid','again')}${btn('Об исследовании','about','outline','book')}</div>`:''}<div class="credits">${credits}</div></section>`}
+function nav(){const active=state.screen==='compare'&&state.question!==null?'dialog':state.screen;return [['home','Знакомство','home'],['compare','Сравнение','compare'],['dialog','Диалог','ask-from-home'],['lab','Улучшения','lab'],['finish','Результат','finish']].map(([k,label,action],i)=>`<button data-action="${action}" class="navstep ${active===k?'current':''}" ${state.demo>=0||k==='finish'&&state.applied.size<5?'disabled':''} ${active===k?'aria-current="step"':''}><span>0${i+1}</span>${label}</button>`).join('')}
+function morph(){showModal('Один человек. Два образа.',`<div class="morph-stage" data-act="wave"><div class="morph-layer before">${room('external','morph').replace('m-hidden','')}</div><div class="morph-layer after">${room('internal','morph').replace('m-hidden','')}</div><div class="scanline"></div></div><div class="morph-controls">${btn('До оффера','morph-before','outline')}${btn('Трансформация','morph-play','solid','play')}${btn('После выхода','morph-after','outline')}</div><p class="hint">Одежда, мимика и рабочая среда — художественные метафоры, не фактический дресс-код.</p>`);modal.classList.add('morph-modal');requestAnimationFrame(()=>document.querySelector('.morph-stage')?.classList.add('play'))}
+function render(){clearTimeout(findingTimer);clearTimeout(actTimer);clearTimeout(startTimer);document.body.classList.toggle('demo-mode',state.demo>=0);
+ main.innerHTML=({home,compare,lab,finish:finalScene})[state.screen]();document.getElementById('gameNav').innerHTML=nav();bar.hidden=state.demo<0;
+ bar.innerHTML=state.demo<0?'':`<div class="demo-bar">${btn('Выйти','exit-demo','ghost','close')}${state.demo>0?btn('Назад','prev','ghost','back'):''}<span>${state.demo+1}/${steps.length} · ${steps[state.demo]}</span>${btn(state.demo===steps.length-1?'Завершить':'Дальше','next','demoNext',state.demo===steps.length-1?'check':'play')}</div>`;
+ document.getElementById('foot').hidden=state.screen==='finish';
+}
+function reset(){clearTimeout(morphTimer);Object.assign(state,{screen:'home',cover:'external',mobile:'external',topic:null,question:null,applied:new Set(),upgrade:null,demo:-1,preview:false,detail:''});render();window.scrollTo(0,0)}
+function navigate(screen){clearTimeout(morphTimer);state.screen=screen;state.preview=false;state.question=null;render();window.scrollTo(0,0)}
+function choose(k,detail=''){
+ if(!topics[k])return;
+ state.screen='compare';state.topic=k;state.detail=detail;state.question=null;render();
+ const finding=document.getElementById('finding');finding.hidden=false;
+ finding.classList.add('reveal');
+}
+function apply(k){if(!(k in skills))return;state.upgrade=k;state.preview=false;state.applied.add(k);render()}
+function demoStep(index){
+ clearTimeout(morphTimer);
+ if(index<0||index>=steps.length){reset();return}
+ state.demo=index;state.preview=false;state.detail='';state.mobile='external';state.screen=index===0?'home':index<6?'compare':index<12?'lab':'finish';state.question=null;state.topic=([null,null,'pay','career','time','learn'])[index]||null;state.cover='external';
+ const applied=Math.max(0,Math.min(5,index-6));state.applied=new Set(Object.keys(skills).slice(0,applied));state.upgrade=Array.from(state.applied).pop()||null;render();window.scrollTo(0,0)
+}
+function showModal(title,body){if(modal.open)modal.close();modal.classList.remove('morph-modal');modal.innerHTML=`<div class="dialog-head"><h2>${title}</h2>${iconButton('Закрыть','close','close')}</div>${body}`;modal.showModal()}
+function about(){showModal('Об исследовании',`<p>Мы сопоставили ожидания кандидатов с тем, как сотрудники описывают работу в Ozon.</p><div class="method">${[['70','анкет кандидатов'],['2 × 20','карточек вакансий hh.ru'],['5','описаний на карьерном сайте'],['2','интервью'],['3','письменных ответа сотрудников'],['43','отзыва о работе']].map(([n,s])=>`<div><b>${n}</b>${s}</div>`).join('')}</div><p>Выборки неслучайные. Анкету распространяли через чаты и личные сообщения. Состав вакансий в срезах различается. Одна тема могла встретиться в отзыве вместе с другими, в том числе с разными оценками.</p><p style="margin-top:8px">Проценты в анкете и число отзывов отвечают на разные вопросы. Результаты описывают изученную выборку. Одежда и поведение героини — художественные метафоры. Строгий костюм и каблуки обозначают ответственность и интенсивность работы.</p><p class="credits">${credits}</p>`)}
+function ask(){state.question=null;document.querySelectorAll('.scene').forEach(s=>s.dataset.act='talking');showModal('Спроси Ozon','<p>Выбери вопрос, чтобы услышать оба взгляда.</p><div class="talkpick">'+questions.map((v,i)=>btn(v[0],'question-'+i,'','talk')).join('')+'</div>')}
+function dispatch(action){
+ if(action.startsWith('cover-')){state.cover=action.slice(6);render();return}
+ if(action.startsWith('topic-')){choose(action.slice(6));return}
+ if(action.startsWith('upgrade-')){apply(action.slice(8));return}
+ if(action.startsWith('mobile-')){state.mobile=action.slice(7);render();return}
+ if(action.startsWith('question-')){state.question=Number(action.slice(9));state.topic=null;modal.close();render();return}
+ switch(action){
+ case 'morph':morph();break;case 'morph-before':case 'morph-after':case 'morph-play':{const el=document.querySelector('.morph-stage');if(el){el.classList.remove('play','show-after');void el.offsetWidth; if(action==='morph-play')el.classList.add('play');if(action==='morph-after')el.classList.add('show-after')}break;}case 'preview-before':case 'preview-after':state.preview=action==='preview-before';render();break;case 'start':if(state.demo>=0){demoStep(1);return}document.querySelector('.studio')?.classList.add('entering');clearTimeout(startTimer);startTimer=setTimeout(()=>navigate('compare'),260);break;
+ case 'demo':demoStep(0);break; case 'next':demoStep(state.demo+1);break;case 'prev':demoStep(state.demo-1);break;case 'exit-demo':reset();break;
+ case 'home':case 'restart':reset();break;
+ case 'compare':navigate('compare');break;case 'lab':navigate('lab');break;case 'finish':if(state.applied.size===5)navigate('finish');break;
+ case 'ask-from-home':navigate('compare');ask();break;case 'about':about();break;case 'ask':ask();break;case 'close':modal.close();break;
+ case 'full':toggleFull();break;
+ }
+}
+async function toggleFull(){
+ try{if(document.fullscreenElement||document.webkitFullscreenElement){await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}else {const el=document.documentElement;const request=el.requestFullscreen||el.webkitRequestFullscreen;if(!request)throw Error();await request.call(el)}}catch{showModal('Полный экран','<p>Браузер ограничил полноэкранный режим этой страницы. Открой HTML-файл в отдельной вкладке и выбери полный экран в меню браузера.</p>')}
+}
+
+/* Guided, vertical edition */
+
+const guide=document.getElementById('guide');
+const order=['face','pay','career','time','learn','team','process'];
+const upgrades=Object.keys(skills);
+const flow={phase:'home',index:0,seen:false,question:0,preview:false,finalSeen:false,history:[]};
+const shortNames={face:'Первое впечатление',pay:'Оплата',career:'Карьера',time:'График',learn:'Обучение',team:'Коллектив',process:'Процессы'};
+const hints={face:'Улыбка и мимика — первое впечатление о работодателе.',pay:'Кошелёк — зарплата и понятность премии.',career:'Лестница — возможность получить повышение.',time:'Обувь и часы — гибкость и нагрузка.',learn:'Книги — возможность учиться и развиваться.',team:'Коллеги — поддержка внутри команды.',process:'Пиджак и документы — ответственность и согласования.'};
+const symbolNames={face:'Мимика',pay:'Кошелёк',career:'Лестница',time:'Часы и обувь',learn:'Книги',team:'Коллеги',process:'Пиджак и документы'};
+const conclusions={face:'Интерес к вакансиям есть, но кандидатам нужна информация.',pay:'Привлекательный доход не всегда означает понятную премию.',career:'Для роста нужны ясные критерии повышения.',time:'Гибкий график не исключает перегрузок.',learn:'Обучение — подтверждённая сильная сторона.',team:'Коллеги — сильная сторона внутреннего бренда.',process:'Даже технологичной компании нужны простые согласования.'};
+const comparisonCopy={
+ face:{question:'Каким кажется Ozon и как о нём говорят сотрудники?',external:['Открытый, привлекательный работодатель','Улыбка и открытая поза передают первое впечатление.','65%','опрошенных готовы рассмотреть вакансию; 35% считают Ozon привлекательным.'],internal:['Положительный опыт, но не у всех одинаковый','Сдержанная мимика — более сложный образ реальной работы.','2 интервью','Оба участника в целом довольны работой. В трёх письменных ответах общей оценки нет.'],verdict:'Интерес к работе есть, но кандидатам важно узнать конкретные условия до отклика.'},
+ pay:{question:'Привлекательная зарплата — понятно ли, как её начисляют?',external:['Доход привлекает кандидатов','Кошелёк символизирует привлекательность оплаты.','39 из 53','кандидатов, для которых важна зарплата, высоко оценили оплату Ozon.'],internal:['Оплату ценят, но премия не всегда понятна','Документы о выплатах символизируют необходимость объяснять расчёт.','22 — похвала, 9 — критика','Отзывы об оплате и льготах. Одному сотруднику не всегда понятно, как рассчитывают премию.'],verdict:'Оплата привлекает, но гарантированный доход и правила премирования нужно объяснять яснее.'},
+ career:{question:'Можно ли не только начать карьеру, но и продвинуться?',external:['Есть ожидание карьерного роста','Лестница показывает возможность перейти на следующую должность.','14 из 35','кандидатов, для которых важна карьера, высоко оценили перспективы роста.'],internal:['Путь к повышению не всегда прозрачен','Ступень без ясных условий — метафора неопределённых критериев.','6 — похвала, 9 — критика','Отзывы о карьере и оценке работы. Одному участнику не объяснили отказ в переводе.'],verdict:'Возможности существуют. Не хватает понятных критериев повышения и обратной связи.'},
+ time:{question:'Гибкий график — означает ли это комфортную нагрузку?',external:['Гибкость выглядит преимуществом','Кроссовки и часы символизируют свободу выбора формата работы.','25 из 35','кандидатов, для которых важна гибкость, высоко оценили её в Ozon.'],internal:['Гибкость есть, но задач может быть много','Часы и рабочие уведомления показывают интенсивность рабочего дня.','14 из 43','изученных отзывов содержат жалобы на нагрузку.'],verdict:'Гибкость подтверждается опытом отдельных сотрудников, но не гарантирует умеренной нагрузки.'},
+ learn:{question:'Подтверждается ли обещание профессионального развития?',external:['Можно учиться и начать карьеру','Книги и Ozon Camp символизируют возможности развития.','62%','стажёров Ozon Camp перешли в штат в 2025 году.'],internal:['Обучение действительно ценят','Учебные материалы и сертификаты символизируют доступные курсы.','27 — похвала, 1 — критика','Отзывы об обучении и развитии.'],verdict:'Обучение — сильная сторона: возможности развития подтверждаются опытом сотрудников.'},
+ team:{question:'Что скрывается за образом дружелюбной команды?',external:['О коллективе до трудоустройства известно не всё','Знакомство с коллегами символизирует первое представление о культуре.','35%','опрошенных высоко оценили культуру и коллектив Ozon.'],internal:['Коллеги помогают друг другу','Совместная работа символизирует поддержку и профессиональное общение.','22 положительных отзыва','о коллективе; в этой выборке критических оценок коллектива нет.'],verdict:'Поддержка коллег заметнее в реальном опыте. Эту сильную сторону стоит лучше показывать кандидатам.'},
+ process:{question:'Всегда ли технологичный бизнес означает простые процессы?',external:['Современная технологическая компания','Ноутбук и деловая одежда передают образ современной рабочей среды.','21 из 70','кандидатов назвал нехватку информации об условиях возможным барьером.'],internal:['Согласования иногда замедляют работу','Папка и цепочка документов символизируют организационные сложности.','19 из 43','отзывов содержат критику коммуникаций и процессов.'],verdict:'Технологичность бизнеса не исключает бюрократии. Внутренние согласования можно упростить.'}
+};
+const sourceLinks={dream:'https://dreamjob.ru/employers/26029',habr:'https://career.habr.com/companies/ozon/scores/2026',office:'https://career.ozon.ru/office/',bank:'https://career.ozon.ru/cs_fintech',travel:'https://career.ozon.ru/vacancy/135359672',career:'https://career.ozon.ru/'};
+const extraEvidence={
+ face:{metric:'4,5 / 5',copy:'Общая оценка Ozon в доступном веб-срезе Dream Job (11 524 отзыва). 93% рекомендуют работодателя.',links:['dream'],verdict:'Ozon привлекает не только узнаваемостью: высокий рейтинг показывает позитивный опыт многих авторов отзывов. Но доверие к офферу требует ясных условий конкретной вакансии.'},
+ pay:{metric:'4,4 / 5',copy:'Оценка дохода на Dream Job. В вакансии Ozon Travel отдельно упоминаются оклад и премия, но важно узнать правила их расчёта.',links:['dream','travel'],verdict:'Сильная сторона — конкурентное восприятие оплаты. Зона роста — предсказуемость: раскрывать оклад, формулу премии и условия получения максимума до оффера.'},
+ career:{metric:'4,73 / 5 и 4,48 / 5',copy:'Хабр Карьера, Ozon Tech, веб-срез оценок за 2026 год: профессиональный и карьерный рост соответственно.',links:['habr'],verdict:'Научиться новому и получить повышение — разные вещи. Сильное развитие стоит дополнить понятными карьерными картами, критериями грейда и обратной связью.'},
+ time:{metric:'4,5 / 5',copy:'Оценка условий для отдыха на Dream Job. Карьерный сайт Ozon Банка описывает удалённую работу с графиком 5/2 для клиентского сервиса.',links:['dream','bank'],verdict:'Гибкость — реальная часть EVP, но она зависит от роли. Чтобы не разочаровать сотрудника, нужно заранее объяснять объём задач, смены и сезонные пики.'},
+ learn:{metric:'4,73 / 5',copy:'Профессиональный рост в доступном срезе Хабр Карьеры (Ozon Tech, 2026). Ozon Банк описывает обучение и поддержку наставника.',links:['habr','bank'],verdict:'Развитие — наиболее убедительная часть предложения: обучение отражено в вакансиях и отзывах. Следующий шаг — связать новые навыки с понятным переходом на другую роль.'},
+ team:{metric:'4,8 / 5',copy:'Оценка коллектива на Dream Job. В доступном срезе Ozon Tech на Хабр Карьере отношения с коллегами получили 4,52 / 5.',links:['dream','habr'],verdict:'Поддержка коллег — сильная сторона внутреннего бренда, которую стоит сделать видимой до оффера: знакомить кандидатов с командами, наставниками и примерами совместной работы.'},
+ process:{metric:'4,81 и 4,19 / 5',copy:'Хабр Карьера, Ozon Tech, срез 2026: современные технологии и грамотность менеджмента. Высокая оценка технологий не означает столь же высокую оценку управления.',links:['habr','office'],verdict:'Технологическая зрелость продукта не равна зрелости внутренних процессов. Согласования, ответственность и сроки обработки заявок стоит сделать прозрачнее.'}
+};
+const sourceNames={dream:'Dream Job',habr:'Хабр Карьера',office:'Ozon · офис',bank:'Ozon Банк',travel:'Ozon Travel',career:'Карьера Ozon'};
+Object.keys(extraEvidence).forEach(k=>{comparisonCopy[k].verdict=extraEvidence[k].verdict;topics[k].take=extraEvidence[k].verdict;});
+comparisonCopy.face.internal=['Работодателя часто оценивают положительно','Собранная мимика показывает, что рабочий опыт сложнее первого впечатления.','4,5 / 5','Общая оценка Ozon на Dream Job в доступном веб-срезе (11 524 отзыва). Два участника наших интервью также в целом довольны работой.'];
+function evidenceLinks(keys){return keys.map(k=>`<a href="${sourceLinks[k]}" target="_blank" rel="noopener noreferrer">${sourceNames[k]} ↗</a>`).join(' · ')}
+function outside(k){const e=extraEvidence[k];return `<section class="outside-evidence"><div class="outside-label">Дополнительные данные · ${evidenceLinks(e.links)}</div><b>${e.metric}</b><p>${e.copy}</p></section>`}
+function sourcesPanel(){return `<details class="g-details source-panel"><summary>Источники и методика</summary><p><b>Исследование команды:</b> 70 анкет, два среза по 20 вакансий, 5 описаний карьерного сайта, 2 интервью, 3 письменных ответа и 43 отзыва.</p><p><b>Дополнительная проверка:</b> ${evidenceLinks(['dream','habr','office','bank','travel','career'])}.</p><p>Показатели площадок взяты из доступных веб-срезов при проверке 18.12.2026 и могут отличаться от текущих значений. Хабр Карьера: 52 оценки Ozon Tech за 2026 год в доступной версии страницы. Площадки, подразделения и группы респондентов различаются; данные не объединены в общую выборку и могут пересекаться. Целевой образ — проектное предложение.</p></details>`}
+
+const compactSkill={pay:'Разделить оклад и премию.',career:'Объяснить критерии повышения.',time:'Заранее объяснить график и нагрузку.',process:'Перевести заявки в электронный вид.',adapt:'Дать новичку наставника и базу знаний.'};
+const escapeHTML=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mascot(){return `<svg class="guide-mascot" viewBox="0 0 100 100" role="img" aria-label="Проводник Оззи"><ellipse cx="47" cy="91" rx="33" ry="5" fill="#d5e2ff"/><path d="M34 79l-6 10m31-9 5 9" stroke="#132e8d" stroke-width="6" stroke-linecap="round"/><path d="M21 54Q7 55 9 68" fill="none" stroke="#005bff" stroke-width="7" stroke-linecap="round"/><g class="wave"><path d="M73 53Q87 50 86 31" fill="none" stroke="#005bff" stroke-width="7" stroke-linecap="round"/><path d="M86 34l-7-8m7 7 3-11m-2 12 9-6" stroke="#005bff" stroke-width="4" stroke-linecap="round"/></g><path d="M14 30L41 17 81 27 57 42Z" fill="#75a8ff" stroke="#1743b3" stroke-width="1.5"/><path d="M14 30L57 42 57 84 14 71Z" fill="#005bff" stroke="#1743b3" stroke-width="1.5"/><path d="M57 42L81 27 81 68 57 84Z" fill="#153db2" stroke="#1743b3" stroke-width="1.5"/><path d="M32 22L74 32 68 36 26 26Z" fill="#f91182"/><path d="M68 36L74 32 74 53 68 57Z" fill="#f91182"/><g fill="#fff"><ellipse cx="28" cy="49" rx="5" ry="7"/><ellipse cx="45" cy="54" rx="5" ry="7"/></g><g fill="#15215f"><ellipse cx="29" cy="50" rx="2.3" ry="3.5"/><ellipse cx="46" cy="55" rx="2.3" ry="3.5"/></g><path d="M29 63Q36 72 44 66" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"/><path d="M61 70l13-8" stroke="#84b3ff" stroke-width="2"/><path d="M11 18l3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#f91182"/></svg>`}
+function stageNo(){return {home:1,compare:2,dialog:3,lab:4,finish:5}[flow.phase]}
+function guideRender(){let text='',label='Дальше';const n=stageNo();
+ if(flow.phase==='home'){text='Привет! Я Оззи. Покажу тебе Ozon с двух сторон.';label='Начать знакомство'}
+ if(flow.phase==='compare'){let k=order[flow.index];text=flow.seen?'Сравнили два образа. Посмотри вывод под второй сценой.':comparisonCopy[k].question;label=flow.seen?(flow.index===order.length-1?'Спросить Ozon':'Дальше: '+shortNames[order[flow.index+1]].toLowerCase()):'Показать опыт сотрудника'}
+ if(flow.phase==='dialog'){text=flow.seen?'Можешь задать другой вопрос или перейти к улучшениям.':'Выбери вопрос. Сначала узнаем, что известно кандидату.';label=flow.seen?'Улучшить Ozon':'К ответу сотрудника'}
+ if(flow.phase==='lab'){const count=state.applied.size;text=count===5?'Все пять решений применены. Посмотрим целевой образ.':`Решение ${count+1} из 5. ${compactSkill[upgrades[count]]}`;label=count===5?'Посмотреть результат':'Применить решение'}
+ if(flow.phase==='finish'){text=flow.finalSeen?'Вот каким может стать Ozon. Это предложенный образ, а не измеренный результат.':'Посмотри, как изменился работодатель после наших рекомендаций.';label=flow.finalSeen?'Начать заново':'Показать целевой образ'}
+ guide.innerHTML=mascot()+`<div class="guide-copy"><div class="guide-name">Оззи · проводник <small>${n}/5</small></div><div class="guide-text">${escapeHTML(text)}</div><div class="guide-track" aria-hidden="true">${Array.from({length:5},(_,i)=>`<i class="${i<n?'done':''}"></i>`).join('')}</div></div><div class="guide-actions">${flow.phase!=='home'?'<button class="guide-back" data-g="back" aria-label="Назад">‹</button>':''}<button class="guide-next" data-g="next">${escapeHTML(label)} →</button></div>`;
+}
+function title(k,t){return `<div class="g-kicker">${k}</div><h1 class="g-title">${t}</h1>`}
+function sceneCard(mode,extra='',id=''){return `<article class="g-card" ${id?'id="'+id+'"':''}>${room(mode,flow.phase==='lab'?'lab':'compare')}${extra}</article>`}
+function stat(k,i){const inside=i===2,mode=inside?'internal':'external',a=comparisonCopy[k][mode];return `<section class="g-stat ${inside?'internal':''}"><div class="compare-copy"><h2>${a[0]}</h2><p class="visual-meaning">${a[1]}</p></div><div class="stat-value"><b class="${a[2].length>19?'long-stat':''}">${a[2]}</b><p>${a[3]}</p></div></section><button class="symbol-button" data-g="symbol" data-symbol="${k}" data-mode="${mode}">Объяснить образ ↗</button>`}
+function comparison(){let k=order[flow.index];state.topic=k;state.question=null;state.mobile='external';const t=topics[k],c=comparisonCopy[k];return `${title('Сравнение · '+(flow.index+1)+'/'+order.length,shortNames[k])}<div class="g-stack">${sceneCard('external',stat(k,0),'external-card')}${sceneCard('internal',stat(k,2)+(k==='face'?'':outside(k))+`<div class="g-conclusion inline-conclusion"><span class="conclusion-label">Что это значит для HR-бренда</span>${c.verdict}</div>`,'internal-card')}</div><details class="g-details"><summary>Данные команды и источники</summary><p><b>Взгляд кандидата:</b> ${t.ext}</p><p><b>Опыт сотрудника:</b> ${t.int}</p><p>${t.take}</p><p>${t.model}</p><p>${t.src}</p><p>Дополнительные источники: ${evidenceLinks(extraEvidence[k].links)}. Веб-срезы не объединены с выборкой команды.</p></details>`}
+function explain(k,mode){if(!topics[k])return;let t=topics[k],c=comparisonCopy[k];modal.innerHTML=`<div class="dialog-head"><h2>${symbolNames[k]}</h2><button class="guide-back" data-g="close" aria-label="Закрыть">×</button></div><p class="symbol-explain">${hints[k]}</p><p class="modal-side">Глазами кандидата</p><p>${t.ext}</p><p class="modal-side">Глазами сотрудника</p><p>${t.int}</p>${outside(k)}<p class="modal-take">${c.verdict}</p><button class="guide-next modal-next" data-g="close">Понятно</button>`;if(!modal.open)modal.showModal()}
+function dialogue(){state.topic=null;state.question=flow.question;let q=questions[flow.question];return `${title('Диалог','Спроси Ozon')}<label class="sr" for="g-question">Выбрать вопрос</label><select class="g-select" id="g-question">${questions.map((v,i)=>`<option value="${i}" ${i===flow.question?'selected':''}>${v[0]}</option>`).join('')}</select><div class="g-stack">${sceneCard('external',`<p class="g-quote">${q[2]}</p>`,'external-card')}${sceneCard('internal',`<p class="g-quote">${q[3]}</p>`,'internal-card')}</div><p class="g-end-note">Ответы — аналитическая интерпретация исследования, не реальные цитаты.</p>`}
+function workshop(){state.topic=null;state.question=null;state.preview=flow.preview;let n=state.applied.size,k=upgrades[Math.min(n,4)],last=Array.from(state.applied).pop();return `${title('Мастерская · '+n+'/5','Улучши Ozon')}<div class="g-progress" aria-label="Применено ${n} из 5 решений">${upgrades.map(x=>`<i class="${state.applied.has(x)?'done':''}"></i>`).join('')}</div>${sceneCard(n===5&&!flow.preview?'target':'internal','','lab-card')}<section class="g-lab-info"><h2>${n===5?'Все решения применены':skills[k][0]}</h2><p>${n===5?'Целевое состояние готово.':compactSkill[k]}</p>${last?`<button class="outline" data-g="preview">${flow.preview?'Показать после':'Показать до улучшений'}</button><details class="g-details"><summary>Последнее изменение и проверка эффекта</summary><p>${skills[last][3]}</p>${measure(last)}</details>`:''}</section>`}
+function finish(){return `${title('Результат','Один Ozon. Три образа.')}<div class="g-stack g-final">${Object.keys(names).map((m,i)=>`<article class="g-card" id="final-${m}"><div class="version ${m}" data-act="${i===2?'celebrating':'idle'}"><h3>${names[m]}</h3>${booth(m,'guided-final-'+m,true)}<p class="concept">${['До трудоустройства','Опыт сотрудников','Предложенное целевое состояние'][i]}</p></div></article>`).join('')}</div><div class="g-conclusion final-insight"><span class="conclusion-label">Главный вывод</span><h2>Возможности есть. Условия должны быть понятными.</h2><p>Ozon привлекает доходом, гибкостью и развитием. Обучение и коллектив — сильные стороны, которые подтверждаются отзывами. Основной резерв HR-бренда — прозрачные премии, понятная карьера, предсказуемая нагрузка и простые согласования.</p><div class="final-pillars"><span>Сохранить обучение и поддержку</span><span>Объяснять условия до оффера</span><span>Проверять опыт после выхода</span></div></div>${sourcesPanel()}<p class="g-end-note">Независимый проект. Не является официальным продуктом Ozon.</p>`}
+
+let sceneObserver;
+function watchScenes(){sceneObserver?.disconnect();sceneObserver=new IntersectionObserver(entries=>{for(const e of entries){e.target.classList.toggle("scene-paused",!e.isIntersecting)}},{threshold:.08});main.querySelectorAll("svg.scene,svg.booth-art").forEach(el=>{el.classList.add("scene-paused");sceneObserver.observe(el)})}
+function draw(top=true){state.screen=flow.phase==='dialog'?'compare':flow.phase;state.demo=-1;state.detail='';guideRender();main.innerHTML=flow.phase==='home'?`<section class="g-cover"><span class="cover-call">HUMAN EDITION</span><h1>А что, если Ozon был человеком?</h1><p>Один работодатель. Два взгляда.</p><div class="studio" data-act="wave">${booth('external','guided-home')}</div></section>`:flow.phase==='compare'?comparison():flow.phase==='dialog'?dialogue():flow.phase==='lab'?workshop():finish();if(flow.phase==='compare'){main.querySelectorAll('.scene [data-topic]').forEach(el=>{if(el.dataset.topic===order[flow.index]&&!el.parentElement.closest('[data-topic="'+el.dataset.topic+'"]')){el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label','Подробнее: '+symbolNames[el.dataset.topic]);}})}watchScenes();if(top)window.scrollTo(0,0)}
+function snapshot(){return {phase:flow.phase,index:flow.index,seen:flow.seen,question:flow.question,preview:flow.preview,finalSeen:flow.finalSeen,applied:[...state.applied],upgrade:state.upgrade}}
+function remember(){flow.history.push(snapshot())}
+function goBack(){if((flow.phase==='compare'||flow.phase==='dialog')&&flow.seen){flow.seen=false;guideRender();window.scrollTo({top:0,behavior:'instant'});return}if(!flow.history.length){flow.phase='home';draw();return}let v=flow.history.pop();Object.assign(flow,{phase:v.phase,index:v.index,seen:v.seen,question:v.question,preview:v.preview,finalSeen:v.finalSeen});state.applied=new Set(v.applied);state.upgrade=v.upgrade;draw()}
+function second(){flow.seen=true;guideRender();document.getElementById('internal-card')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+function next(){if(flow.phase==='home'){remember();flow.phase='compare';flow.index=0;flow.seen=false;draw();return}if(flow.phase==='compare'||flow.phase==='dialog'){if(!flow.seen){second();return}remember();if(flow.phase==='dialog'){flow.phase='lab';flow.preview=false}else if(flow.index<order.length-1){flow.index++}else{flow.phase='dialog'}flow.seen=false;draw();return}if(flow.phase==='lab'){remember();if(state.applied.size===5){flow.phase='finish';flow.finalSeen=false}else{let k=upgrades[state.applied.size];state.applied.add(k);state.upgrade=k;flow.preview=false}draw();return}if(flow.phase==='finish'&&!flow.finalSeen){flow.finalSeen=true;guideRender();document.getElementById('final-target')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}restart()}
+function restart(){Object.assign(flow,{phase:'home',index:0,seen:false,question:0,preview:false,finalSeen:false,history:[]});state.applied.clear();state.upgrade=null;draw()}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-g]');if(b){let a=b.dataset.g;if(a==='next')next();else if(a==='back')goBack();else if(a==='preview'){flow.preview=!flow.preview;draw(false)}else if(a==='symbol')explain(b.dataset.symbol,b.dataset.mode);else if(a==='close')modal.close();return}if(e.target.closest('#brand')){if(flow.phase==='home'||confirm('Начать знакомство заново?'))restart();return}let prop=e.target.closest('[data-topic]');if(prop&&flow.phase==='compare'){let k=prop.dataset.topic;if(!topics[k]||k!==order[flow.index])return;let mode=prop.closest('.room.internal')?'internal':'external';explain(k,mode)}});
+document.addEventListener('change',e=>{if(e.target.id==='g-question'){flow.question=Number(e.target.value);flow.seen=false;draw(false)}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-topic][tabindex="0"]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.querySelector('#brand').innerHTML='<span class="logotype">OZON</span><span class="edition">HUMAN<br>EDITION</span>';draw();
+</script></body></html>
